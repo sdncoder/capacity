@@ -1,0 +1,48 @@
+2022-7-TE — TE-LSP plan
+78 flows, 156 LSPs. Skew budget 10 ms, metro SRLG 25 km, latency slack 3 ms.
+Optimizer: 3 passes over 301 candidate A/B pairs.
+
+Max video per LSP before any 100G link saturates (normal + all single + all double failures)
+  Original plan (lowest latency, shortest-path reroute):  1.75 G   bind A3–A6 with A2–A7 + A4–A5
+  New rules, lowest-latency choice:                       2.17 G
+  New plan, load-optimized:                               2.38 G   bind A3–A6 with A5–A7 + A10–A13
+  => 186 G of video, 371 G carried (+36% vs original)
+  Reserved bandwidth (primaries + shared standby) peaks at 79 G on A3–A6
+  Worst actual load under any double failure peaks at 100 G on A3–A6 with A5–A7 + A10–A13
+
+Paths changed from lowest-latency: 25 of 78 flows
+Double failures with both legs of some flow down at once: 197 of 276 (original 174)
+  Flow-hit events (flow x double failure, both legs down): 550 (original 518)
+  ... of which both legs of some flow wait for a CSPF re-signal: 139 (268 flow events); the rest switch to the pre-signalled standby
+Flows over the skew budget on primaries: A1–A2
+Single failures that push a flow's A/B skew over 10 ms: 118 (flow x failure) across 40 flows; worst 33.3 ms on A10–A13 with A10–A8 down
+Flows with a pre-signalled standby C (link-disjoint, within skew): 34
+Flows on dynamic diverse reroute (no standby within skew): 44
+Flows whose standby shares a transit POP with A or B: 11
+
+Worst load per link at 2.38 G per LSP
+  Link           Normal    Worst  Worst when down
+  A3–A6           57.1G   100.0G  A5–A7 + A10–A13
+  A7–A9           66.7G   100.0G  A3–A6 + A10–A4
+  A10–A4          33.3G    92.9G  A2–A7 + A3–A6
+  A4–A5           38.1G    92.9G  A3–A6 + A10–A4
+  A5–A6           54.8G    90.5G  A3–A6 + A7–A9
+  A3–A4           47.6G    88.1G  A5–A6 + A10–A13
+  A13–A6          52.4G    83.3G  A8–A9 + A11–A6
+  A2–A7           52.4G    83.3G  A3–A6 + A10–A4
+  A6–A9           54.8G    83.3G  A5–A7 + A11–A8
+  A8–A9           52.4G    83.3G  A3–A6 + A4–A5
+  A1–A4           28.6G    81.0G  A2–A7 + A3–A6
+  A11–A8          28.6G    81.0G  A8–A9 + A13–A6
+  A5–A7           54.8G    81.0G  A1–A4 + A3–A6
+  A10–A8          40.5G    78.6G  A3–A6 + A4–A5
+  A11–A6          38.1G    78.6G  A6–A9 + A10–A8
+  A10–A13         40.5G    76.2G  A8–A9 + A11–A6
+  A1–A2           38.1G    66.7G  A2–A3 + A3–A6
+  A2–A3           33.3G    64.3G  A3–A6 + A10–A4
+  A1–A3           23.8G    61.9G  A2–A7 + A3–A4
+  A13–A8          35.7G    61.9G  A3–A6 + A10–A8
+  A11–A9          33.3G    59.5G  A6–A9 + A11–A8
+  A11–A12         14.3G    57.1G  A12–A7 + A12–A9
+  A12–A7          16.7G    57.1G  A11–A12 + A12–A9
+  A12–A9          31.0G    57.1G  A11–A12 + A12–A7

@@ -1,0 +1,157 @@
+LSP,Flow,Leg,Head-end,Tail-end,Primary path (strict ERO),Hops,Primary ms,Skew vs other leg ms,Standby path (strict ERO),Standby ms,Bandwidth Gbps,Setup/Hold priority,FRR,Diversity
+V27-A1-A2-A,A1–A2,A,A1,A2,A1 - A2,1,3.13,14.87,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A2-B; metro SRLG
+V27-A1-A2-B,A1–A2,B,A1,A2,A1 - A3 - A2,2,18.01,14.87,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A2-A; metro SRLG
+V27-A1-A3-A,A1–A3,A,A1,A3,A1 - A3,1,9.5,2.14,A1 - A4 - A3,9.69,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A3-B; metro SRLG
+V27-A1-A3-B,A1–A3,B,A1,A3,A1 - A2 - A3,2,11.64,2.14,A1 - A4 - A3,9.69,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A3-A; metro SRLG
+V27-A1-A4-A,A1–A4,A,A1,A4,A1 - A4,1,9.56,0.07,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A4-B; metro SRLG
+V27-A1-A4-B,A1–A4,B,A1,A4,A1 - A3 - A4,2,9.63,0.07,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A4-A; metro SRLG
+V27-A1-A5-A,A1–A5,A,A1,A5,A1 - A4 - A5,2,16.22,3.27,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A5-B; metro SRLG
+V27-A1-A5-B,A1–A5,B,A1,A5,A1 - A2 - A7 - A5,3,19.49,3.27,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A5-A; metro SRLG
+V27-A1-A6-A,A1–A6,A,A1,A6,A1 - A3 - A6,2,18.91,8.83,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A6-B; metro SRLG
+V27-A1-A6-B,A1–A6,B,A1,A6,A1 - A2 - A7 - A5 - A6,4,27.74,8.83,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A6-A; metro SRLG
+V27-A1-A7-A,A1–A7,A,A1,A7,A1 - A2 - A7,2,17.19,1.34,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A7-B; metro SRLG
+V27-A1-A7-B,A1–A7,B,A1,A7,A1 - A4 - A5 - A7,3,18.53,1.34,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A7-A; metro SRLG
+V27-A1-A8-A,A1–A8,A,A1,A8,A1 - A4 - A10 - A8,3,28.27,1.54,A1 - A3 - A6 - A11 - A8,24.74,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A8-B; metro SRLG
+V27-A1-A8-B,A1–A8,B,A1,A8,A1 - A2 - A7 - A9 - A8,4,29.81,1.54,A1 - A3 - A6 - A11 - A8,24.74,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A8-A; metro SRLG
+V27-A1-A9-A,A1–A9,A,A1,A9,A1 - A2 - A7 - A9,3,24.37,0.57,A1 - A4 - A10 - A8 - A9,33.7,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A9-B; metro SRLG
+V27-A1-A9-B,A1–A9,B,A1,A9,A1 - A3 - A6 - A9,3,24.95,0.57,A1 - A4 - A10 - A8 - A9,33.7,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A9-A; metro SRLG
+V27-A1-A10-A,A1–A10,A,A1,A10,A1 - A4 - A5 - A6 - A13 - A10,5,31.8,0.17,A1 - A3 - A4 - A10,26.18,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A10-B; metro SRLG
+V27-A1-A10-B,A1–A10,B,A1,A10,A1 - A2 - A7 - A9 - A8 - A10,5,31.97,0.17,A1 - A3 - A4 - A10,26.18,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A10-A; metro SRLG
+V27-A1-A11-A,A1–A11,A,A1,A11,A1 - A3 - A4 - A10 - A8 - A11,5,28.36,1.45,A1 - A4 - A5 - A6 - A11,30.29,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A11-B; metro SRLG
+V27-A1-A11-B,A1–A11,B,A1,A11,A1 - A2 - A7 - A9 - A11,4,29.81,1.45,A1 - A4 - A5 - A6 - A11,30.29,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A11-A; metro SRLG
+V27-A1-A12-A,A1–A12,A,A1,A12,A1 - A2 - A7 - A12,3,27.1,4.06,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A12-B; metro SRLG
+V27-A1-A12-B,A1–A12,B,A1,A12,A1 - A3 - A6 - A9 - A12,4,31.16,4.06,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A12-A; metro SRLG
+V27-A1-A13-A,A1–A13,A,A1,A13,A1 - A4 - A10 - A13,3,26.18,5.86,A1 - A3 - A6 - A13,26.16,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A13-B; metro SRLG
+V27-A1-A13-B,A1–A13,B,A1,A13,A1 - A2 - A7 - A9 - A8 - A13,5,32.04,5.86,A1 - A3 - A6 - A13,26.16,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A1-A13-A; metro SRLG
+V27-A2-A3-A,A2–A3,A,A2,A3,A2 - A3,1,8.51,4.12,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A3-B; metro SRLG
+V27-A2-A3-B,A2–A3,B,A2,A3,A2 - A1 - A3,2,12.63,4.12,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A3-A; metro SRLG
+V27-A2-A4-A,A2–A4,A,A2,A4,A2 - A3 - A4,2,8.64,4.05,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A4-B; metro SRLG
+V27-A2-A4-B,A2–A4,B,A2,A4,A2 - A1 - A4,2,12.69,4.05,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A4-A; metro SRLG
+V27-A2-A5-A,A2–A5,A,A2,A5,A2 - A7 - A5,2,16.36,3.0,A2 - A3 - A6 - A5,26.17,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A5-B; metro SRLG
+V27-A2-A5-B,A2–A5,B,A2,A5,A2 - A1 - A4 - A5,3,19.35,3.0,A2 - A3 - A6 - A5,26.17,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A5-A; metro SRLG
+V27-A2-A6-A,A2–A6,A,A2,A6,A2 - A3 - A6,2,17.92,6.69,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A6-B; metro SRLG
+V27-A2-A6-B,A2–A6,B,A2,A6,A2 - A7 - A5 - A6,3,24.61,6.69,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A6-A; metro SRLG
+V27-A2-A7-A,A2–A7,A,A2,A7,A2 - A7,1,14.05,3.56,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A7-B; metro SRLG
+V27-A2-A7-B,A2–A7,B,A2,A7,A2 - A3 - A4 - A5 - A7,4,17.61,3.56,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A7-A; metro SRLG
+V27-A2-A8-A,A2–A8,A,A2,A8,A2 - A7 - A9 - A8,3,26.67,0.68,A2 - A1 - A3 - A6 - A11 - A8,27.88,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A8-B; metro SRLG
+V27-A2-A8-B,A2–A8,B,A2,A8,A2 - A3 - A4 - A10 - A8,4,27.35,0.68,A2 - A1 - A3 - A6 - A11 - A8,27.88,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A8-A; metro SRLG
+V27-A2-A9-A,A2–A9,A,A2,A9,A2 - A7 - A9,2,21.24,2.71,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A9-B; metro SRLG
+V27-A2-A9-B,A2–A9,B,A2,A9,A2 - A3 - A6 - A9,3,23.96,2.71,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A2-A9-A; metro SRLG
+V27-A3-A4-A,A3–A4,A,A3,A4,A3 - A1 - A4,2,19.05,5.27,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A4-B; metro SRLG
+V27-A3-A4-B,A3–A4,B,A3,A4,A3 - A6 - A5 - A4,3,24.33,5.27,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A4-A; metro SRLG
+V27-A3-A5-A,A3–A5,A,A3,A5,A3 - A6 - A5,2,17.66,8.06,A3 - A2 - A7 - A5,24.87,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A5-B; metro SRLG
+V27-A3-A5-B,A3–A5,B,A3,A5,A3 - A1 - A4 - A5,3,25.72,8.06,A3 - A2 - A7 - A5,24.87,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A5-A; metro SRLG
+V27-A3-A6-A,A3–A6,A,A3,A6,A3 - A6,1,9.41,5.63,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A6-B; metro SRLG
+V27-A3-A6-B,A3–A6,B,A3,A6,A3 - A4 - A5 - A6,3,15.05,5.63,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A6-A; metro SRLG
+V27-A3-A7-A,A3–A7,A,A3,A7,A3 - A2 - A7,2,22.56,0.07,A3 - A1 - A4 - A5 - A7,28.03,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A7-B; metro SRLG
+V27-A3-A7-B,A3–A7,B,A3,A7,A3 - A6 - A9 - A7,3,22.64,0.07,A3 - A1 - A4 - A5 - A7,28.03,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A7-A; metro SRLG
+V27-A3-A8-A,A3–A8,A,A3,A8,A3 - A4 - A10 - A8,3,18.85,2.04,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A8-B; metro SRLG
+V27-A3-A8-B,A3–A8,B,A3,A8,A3 - A6 - A9 - A8,3,20.88,2.04,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A8-A; metro SRLG
+V27-A3-A9-A,A3–A9,A,A3,A9,A3 - A6 - A9,2,15.45,0.84,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A9-B; metro SRLG
+V27-A3-A9-B,A3–A9,B,A3,A9,A3 - A4 - A5 - A7 - A9,4,16.29,0.84,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A3-A9-A; metro SRLG
+V27-A4-A5-A,A4–A5,A,A4,A5,A4 - A1 - A2 - A7 - A5,4,29.05,3.08,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A4-A5-B; metro SRLG
+V27-A4-A5-B,A4–A5,B,A4,A5,A4 - A10 - A13 - A6 - A5,4,32.13,3.08,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A4-A5-A; metro SRLG
+V27-A4-A6-A,A4–A6,A,A4,A6,A4 - A3 - A6,2,9.54,5.37,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A4-A6-B; metro SRLG
+V27-A4-A6-B,A4–A6,B,A4,A6,A4 - A5 - A6,2,14.92,5.37,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A4-A6-A; metro SRLG
+V27-A4-A7-A,A4–A7,A,A4,A7,A4 - A1 - A2 - A7,3,26.74,1.24,A4 - A10 - A13 - A6 - A5 - A7,34.43,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A4-A7-B; metro SRLG
+V27-A4-A7-B,A4–A7,B,A4,A7,A4 - A3 - A6 - A11 - A9 - A7,5,27.98,1.24,A4 - A10 - A13 - A6 - A5 - A7,34.43,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A4-A7-A; metro SRLG
+V27-A4-A8-A,A4–A8,A,A4,A8,A4 - A10 - A8,2,18.71,2.03,A4 - A3 - A6 - A13 - A8,19.03,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A4-A8-B; metro SRLG
+V27-A4-A8-B,A4–A8,B,A4,A8,A4 - A5 - A6 - A11 - A8,4,20.75,2.03,A4 - A3 - A6 - A13 - A8,19.03,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A4-A8-A; metro SRLG
+V27-A4-A9-A,A4–A9,A,A4,A9,A4 - A3 - A6 - A9,3,15.58,0.58,A4 - A10 - A8 - A9,24.15,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A4-A9-B; metro SRLG
+V27-A4-A9-B,A4–A9,B,A4,A9,A4 - A5 - A7 - A9,3,16.16,0.58,A4 - A10 - A8 - A9,24.15,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A4-A9-A; metro SRLG
+V27-A5-A6-A,A5–A6,A,A5,A6,A5 - A6,1,8.25,7.28,A5 - A4 - A3 - A6,16.21,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A5-A6-B; metro SRLG
+V27-A5-A6-B,A5–A6,B,A5,A6,A5 - A7 - A9 - A6,3,15.53,7.28,A5 - A4 - A3 - A6,16.21,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A5-A6-A; metro SRLG
+V27-A5-A7-A,A5–A7,A,A5,A7,A5 - A6 - A9 - A7,3,21.47,7.89,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A5-A7-B; metro SRLG
+V27-A5-A7-B,A5–A7,B,A5,A7,A5 - A4 - A3 - A2 - A7,4,29.36,7.89,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A5-A7-A; metro SRLG
+V27-A5-A8-A,A5–A8,A,A5,A8,A5 - A7 - A9 - A8,3,14.92,2.81,A5 - A4 - A3 - A6 - A11 - A8,22.04,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A5-A8-B; metro SRLG
+V27-A5-A8-B,A5–A8,B,A5,A8,A5 - A6 - A13 - A8,3,17.74,2.81,A5 - A4 - A3 - A6 - A11 - A8,22.04,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A5-A8-A; metro SRLG
+V27-A5-A9-A,A5–A9,A,A5,A9,A5 - A7 - A9,2,9.49,4.79,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A5-A9-B; metro SRLG
+V27-A5-A9-B,A5–A9,B,A5,A9,A5 - A6 - A9,2,14.28,4.79,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A5-A9-A; metro SRLG
+V27-A6-A7-A,A6–A7,A,A6,A7,A6 - A5 - A7,2,10.55,2.67,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A6-A7-B; metro SRLG
+V27-A6-A7-B,A6–A7,B,A6,A7,A6 - A9 - A7,2,13.22,2.67,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A6-A7-A; metro SRLG
+V27-A6-A8-A,A6–A8,A,A6,A8,A6 - A13 - A8,2,9.49,1.98,A6 - A11 - A8,5.83,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A6-A8-B; metro SRLG
+V27-A6-A8-B,A6–A8,B,A6,A8,A6 - A9 - A8,2,11.47,1.98,A6 - A11 - A8,5.83,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A6-A8-A; metro SRLG
+V27-A6-A9-A,A6–A9,A,A6,A9,A6 - A9,1,6.04,5.22,A6 - A13 - A10 - A8 - A9,14.92,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A6-A9-B; metro SRLG
+V27-A6-A9-B,A6–A9,B,A6,A9,A6 - A11 - A9,2,11.25,5.22,A6 - A13 - A10 - A8 - A9,14.92,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A6-A9-A; metro SRLG
+V27-A7-A8-A,A7–A8,A,A7,A8,A7 - A9 - A8,2,12.62,3.77,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A7-A8-B; metro SRLG
+V27-A7-A8-B,A7–A8,B,A7,A8,A7 - A5 - A6 - A11 - A8,4,16.39,3.77,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A7-A8-A; metro SRLG
+V27-A7-A9-A,A7–A9,A,A7,A9,A7 - A9,1,7.19,8.95,A7 - A5 - A6 - A9,16.59,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A7-A9-B; metro SRLG
+V27-A7-A9-B,A7–A9,B,A7,A9,A7 - A12 - A9,2,16.13,8.95,A7 - A5 - A6 - A9,16.59,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A7-A9-A; metro SRLG
+V27-A8-A9-A,A8–A9,A,A8,A9,A8 - A9,1,5.43,0.01,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A8-A9-B; metro SRLG
+V27-A8-A9-B,A8–A9,B,A8,A9,A8 - A11 - A9,2,5.45,0.01,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A8-A9-A; metro SRLG
+V27-A10-A2-A,A10–A2,A,A10,A2,A10 - A4 - A3 - A2,3,25.19,3.64,A10 - A13 - A6 - A3 - A1 - A2,29.37,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A2-B; metro SRLG
+V27-A10-A2-B,A10–A2,B,A10,A2,A10 - A8 - A9 - A7 - A2,4,28.84,3.64,A10 - A13 - A6 - A3 - A1 - A2,29.37,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A2-A; metro SRLG
+V27-A10-A3-A,A10–A3,A,A10,A3,A10 - A4 - A3,2,16.68,0.05,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A3-B; metro SRLG
+V27-A10-A3-B,A10–A3,B,A10,A3,A10 - A13 - A6 - A3,3,16.74,0.05,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A3-A; metro SRLG
+V27-A10-A4-A,A10–A4,A,A10,A4,A10 - A4,1,16.55,0.32,A10 - A8 - A9 - A7 - A5 - A4,23.75,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A4-B; metro SRLG
+V27-A10-A4-B,A10–A4,B,A10,A4,A10 - A13 - A6 - A3 - A4,4,16.87,0.32,A10 - A8 - A9 - A7 - A5 - A4,23.75,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A4-A; metro SRLG
+V27-A10-A5-A,A10–A5,A,A10,A5,A10 - A13 - A6 - A5,3,15.57,1.51,A10 - A4 - A5,23.22,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A5-B; metro SRLG
+V27-A10-A5-B,A10–A5,B,A10,A5,A10 - A8 - A9 - A7 - A5,4,17.09,1.51,A10 - A4 - A5,23.22,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A5-A; metro SRLG
+V27-A10-A6-A,A10–A6,A,A10,A6,A10 - A13 - A6,2,7.32,0.67,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A6-B; metro SRLG
+V27-A10-A6-B,A10–A6,B,A10,A6,A10 - A8 - A11 - A6,3,7.99,0.67,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A6-A; metro SRLG
+V27-A10-A7-A,A10–A7,A,A10,A7,A10 - A8 - A9 - A7,3,14.78,3.1,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A7-B; metro SRLG
+V27-A10-A7-B,A10–A7,B,A10,A7,A10 - A13 - A6 - A5 - A7,4,17.88,3.1,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A7-A; metro SRLG
+V27-A10-A8-A,A10–A8,A,A10,A8,A10 - A8,1,2.16,0.15,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A8-B; metro SRLG
+V27-A10-A8-B,A10–A8,B,A10,A8,A10 - A13 - A8,2,2.31,0.15,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A8-A; metro SRLG
+V27-A10-A9-A,A10–A9,A,A10,A9,A10 - A8 - A9,2,7.59,5.77,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A9-B; metro SRLG
+V27-A10-A9-B,A10–A9,B,A10,A9,A10 - A13 - A6 - A9,3,13.36,5.77,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A9-A; metro SRLG
+V27-A10-A11-A,A10–A11,A,A10,A11,A10 - A8 - A9 - A11,3,13.03,0.12,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A11-B; metro SRLG
+V27-A10-A11-B,A10–A11,B,A10,A11,A10 - A13 - A6 - A11,3,13.14,0.12,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A11-A; metro SRLG
+V27-A10-A12-A,A10–A12,A,A10,A12,A10 - A8 - A11 - A12,3,11.72,7.86,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A12-B; metro SRLG
+V27-A10-A12-B,A10–A12,B,A10,A12,A10 - A13 - A6 - A9 - A12,4,19.58,7.86,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A12-A; metro SRLG
+V27-A10-A13-A,A10–A13,A,A10,A13,A10 - A13,1,0.07,4.32,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A13-B; metro SRLG
+V27-A10-A13-B,A10–A13,B,A10,A13,A10 - A8 - A13,2,4.4,4.32,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A10-A13-A; metro SRLG
+V27-A11-A2-A,A11–A2,A,A11,A2,A11 - A6 - A3 - A2,3,23.74,2.94,A11 - A8 - A10 - A4 - A1 - A2,31.41,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A2-B; metro SRLG
+V27-A11-A2-B,A11–A2,B,A11,A2,A11 - A9 - A7 - A2,3,26.67,2.94,A11 - A8 - A10 - A4 - A1 - A2,31.41,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A2-A; metro SRLG
+V27-A11-A3-A,A11–A3,A,A11,A3,A11 - A6 - A3,2,15.23,3.63,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A3-B; metro SRLG
+V27-A11-A3-B,A11–A3,B,A11,A3,A11 - A8 - A10 - A4 - A3,4,18.86,3.63,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A3-A; metro SRLG
+V27-A11-A4-A,A11–A4,A,A11,A4,A11 - A8 - A13 - A10 - A4,4,18.87,1.86,A11 - A9 - A6 - A3 - A4,21.01,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A4-B; metro SRLG
+V27-A11-A4-B,A11–A4,B,A11,A4,A11 - A6 - A5 - A4,3,20.73,1.86,A11 - A9 - A6 - A3 - A4,21.01,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A4-A; metro SRLG
+V27-A11-A5-A,A11–A5,A,A11,A5,A11 - A6 - A5,2,14.07,0.86,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A5-B; metro SRLG
+V27-A11-A5-B,A11–A5,B,A11,A5,A11 - A9 - A7 - A5,3,14.92,0.86,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A5-A; metro SRLG
+V27-A11-A6-A,A11–A6,A,A11,A6,A11 - A6,1,5.82,5.65,A11 - A8 - A10 - A13 - A6,9.5,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A6-B; metro SRLG
+V27-A11-A6-B,A11–A6,B,A11,A6,A11 - A9 - A6,2,11.47,5.65,A11 - A8 - A10 - A13 - A6,9.5,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A6-A; metro SRLG
+V27-A11-A7-A,A11–A7,A,A11,A7,A11 - A9 - A7,2,12.62,3.75,A11 - A12 - A7,19.46,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A7-B; metro SRLG
+V27-A11-A7-B,A11–A7,B,A11,A7,A11 - A6 - A5 - A7,3,16.37,3.75,A11 - A12 - A7,19.46,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A7-A; metro SRLG
+V27-A11-A8-A,A11–A8,A,A11,A8,A11 - A9 - A8,2,10.87,4.44,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A8-B; metro SRLG
+V27-A11-A8-B,A11–A8,B,A11,A8,A11 - A6 - A13 - A8,3,15.3,4.44,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A8-A; metro SRLG
+V27-A11-A9-A,A11–A9,A,A11,A9,A11 - A9,1,5.43,0.01,A11 - A6 - A9,11.85,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A9-B; metro SRLG
+V27-A11-A9-B,A11–A9,B,A11,A9,A11 - A8 - A9,2,5.45,0.01,A11 - A6 - A9,11.85,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A9-A; metro SRLG
+V27-A11-A12-A,A11–A12,A,A11,A12,A11 - A12,1,9.54,2.1,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A12-B; metro SRLG
+V27-A11-A12-B,A11–A12,B,A11,A12,A11 - A9 - A12,2,11.65,2.1,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A12-A; metro SRLG
+V27-A11-A13-A,A11–A13,A,A11,A13,A11 - A6 - A13,2,13.07,0.03,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A13-B; metro SRLG
+V27-A11-A13-B,A11–A13,B,A11,A13,A11 - A9 - A8 - A13,3,13.1,0.03,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A11-A13-A; metro SRLG
+V27-A12-A2-A,A12–A2,A,A12,A2,A12 - A7 - A2,2,23.97,6.2,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A2-B; metro SRLG
+V27-A12-A2-B,A12–A2,B,A12,A2,A12 - A9 - A6 - A3 - A2,4,30.17,6.2,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A2-A; metro SRLG
+V27-A12-A3-A,A12–A3,A,A12,A3,A12 - A7 - A5 - A4 - A3,4,19.02,2.65,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A3-B; metro SRLG
+V27-A12-A3-B,A12–A3,B,A12,A3,A12 - A9 - A6 - A3,3,21.67,2.65,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A3-A; metro SRLG
+V27-A12-A4-A,A12–A4,A,A12,A4,A12 - A7 - A5 - A4,3,18.89,2.91,A12 - A11 - A8 - A10 - A4,28.27,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A4-B; metro SRLG
+V27-A12-A4-B,A12–A4,B,A12,A4,A12 - A9 - A6 - A3 - A4,4,21.8,2.91,A12 - A11 - A8 - A10 - A4,28.27,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A4-A; metro SRLG
+V27-A12-A5-A,A12–A5,A,A12,A5,A12 - A7 - A5,2,12.22,8.28,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A5-B; metro SRLG
+V27-A12-A5-B,A12–A5,B,A12,A5,A12 - A9 - A6 - A5,3,20.5,8.28,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A5-A; metro SRLG
+V27-A12-A6-A,A12–A6,A,A12,A6,A12 - A9 - A6,2,12.25,3.11,A12 - A7 - A5 - A6,20.47,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A6-B; metro SRLG
+V27-A12-A6-B,A12–A6,B,A12,A6,A12 - A11 - A6,2,15.36,3.11,A12 - A7 - A5 - A6,20.47,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A6-A; metro SRLG
+V27-A12-A7-A,A12–A7,A,A12,A7,A12 - A7,1,9.92,3.49,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A7-B; metro SRLG
+V27-A12-A7-B,A12–A7,B,A12,A7,A12 - A9 - A7,2,13.4,3.49,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A7-A; metro SRLG
+V27-A12-A8-A,A12–A8,A,A12,A8,A12 - A11 - A8,2,9.56,2.09,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A8-B; metro SRLG
+V27-A12-A8-B,A12–A8,B,A12,A8,A12 - A9 - A8,2,11.65,2.09,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A8-A; metro SRLG
+V27-A12-A9-A,A12–A9,A,A12,A9,A12 - A9,1,6.22,8.76,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A9-B; metro SRLG
+V27-A12-A9-B,A12–A9,B,A12,A9,A12 - A11 - A9,2,14.98,8.76,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A9-A; metro SRLG
+V27-A12-A13-A,A12–A13,A,A12,A13,A12 - A11 - A8 - A13,3,11.79,7.71,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A13-B; metro SRLG
+V27-A12-A13-B,A12–A13,B,A12,A13,A12 - A9 - A6 - A13,3,19.5,7.71,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A12-A13-A; metro SRLG
+V27-A13-A2-A,A13–A2,A,A13,A2,A13 - A6 - A3 - A2,3,25.17,3.74,A13 - A10 - A4 - A1 - A2,29.31,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A2-B; metro SRLG
+V27-A13-A2-B,A13–A2,B,A13,A2,A13 - A8 - A9 - A7 - A2,4,28.91,3.74,A13 - A10 - A4 - A1 - A2,29.31,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A2-A; metro SRLG
+V27-A13-A3-A,A13–A3,A,A13,A3,A13 - A6 - A3,2,16.67,0.09,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A3-B; metro SRLG
+V27-A13-A3-B,A13–A3,B,A13,A3,A13 - A10 - A4 - A3,3,16.76,0.09,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A3-A; metro SRLG
+V27-A13-A4-A,A13–A4,A,A13,A4,A13 - A10 - A4,2,16.63,0.17,A13 - A8 - A9 - A7 - A5 - A4,23.83,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A4-B; metro SRLG
+V27-A13-A4-B,A13–A4,B,A13,A4,A13 - A6 - A3 - A4,3,16.8,0.17,A13 - A8 - A9 - A7 - A5 - A4,23.83,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A4-A; metro SRLG
+V27-A13-A5-A,A13–A5,A,A13,A5,A13 - A6 - A5,2,15.5,1.66,A13 - A10 - A4 - A5,23.29,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A5-B; metro SRLG
+V27-A13-A5-B,A13–A5,B,A13,A5,A13 - A8 - A9 - A7 - A5,4,17.16,1.66,A13 - A10 - A4 - A5,23.29,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A5-A; metro SRLG
+V27-A13-A6-A,A13–A6,A,A13,A6,A13 - A6,1,7.25,0.81,A13 - A10 - A8 - A9 - A6,13.7,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A6-B; metro SRLG
+V27-A13-A6-B,A13–A6,B,A13,A6,A13 - A8 - A11 - A6,3,8.07,0.81,A13 - A10 - A8 - A9 - A6,13.7,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A6-A; metro SRLG
+V27-A13-A7-A,A13–A7,A,A13,A7,A13 - A8 - A9 - A7,3,14.85,2.95,A13 - A10 - A8 - A11 - A12 - A7,21.71,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A7-B; metro SRLG
+V27-A13-A7-B,A13–A7,B,A13,A7,A13 - A6 - A5 - A7,3,17.81,2.95,A13 - A10 - A8 - A11 - A12 - A7,21.71,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A7-A; metro SRLG
+V27-A13-A8-A,A13–A8,A,A13,A8,A13 - A10 - A8,2,2.23,0.0,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A8-B; metro SRLG
+V27-A13-A8-B,A13–A8,B,A13,A8,A13 - A8,1,2.23,0.0,dynamic: CSPF excluding other leg,,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A8-A; metro SRLG
+V27-A13-A9-A,A13–A9,A,A13,A9,A13 - A8 - A9,2,7.67,5.62,A13 - A10 - A8 - A11 - A9,7.68,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A9-B; metro SRLG
+V27-A13-A9-B,A13–A9,B,A13,A9,A13 - A6 - A9,2,13.29,5.62,A13 - A10 - A8 - A11 - A9,7.68,2.38,0/0,link-protect bypass,exclude links and transit POPs of V27-A13-A9-A; metro SRLG
