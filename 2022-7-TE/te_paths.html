@@ -181,14 +181,9 @@ tr.pick:hover td { background: var(--bg); }
 </div>
 
 <script>
-const DATA = {"nodes": [{"id": "SNJ", "label": "SN", "x": 0.0, "y": 6.0, "loc": "San Jose", "lat": 37.3382, "lon": -121.8863}, {"id": "LA", "label": "LA", "x": 0.0, "y": 2.0, "loc": "Los Angeles", "lat": 34.0522, "lon": -118.2437}, {"id": "DEN", "label": "DE", "x": 4.0, "y": 7.0, "loc": "Denver", "lat": 39.7392, "lon": -104.9903}, {"id": "DRY", "label": "DR", "x": 4.0, "y": 4.0, "loc": "Dry Creek, South Denver", "lat": 39.58, "lon": -104.87}, {"id": "CHI", "label": "CH", "x": 8.0, "y": 8.0, "loc": "Chicago", "lat": 41.8781, "lon": -87.6298}, {"id": "HAL1", "label": "HA", "x": 12.0, "y": 9.5, "loc": "Halsey NJ", "lat": 40.7357, "lon": -74.1724}, {"id": "DAL", "label": "DA", "x": 7.0, "y": 2.0, "loc": "Dallas", "lat": 32.7767, "lon": -96.797}, {"id": "HOU", "label": "HO", "x": 8.0, "y": 0.0, "loc": "Houston", "lat": 29.7604, "lon": -95.3698}, {"id": "SEC1", "label": "SE", "x": 15.0, "y": 8.5, "loc": "Secaucus NJ", "lat": 40.7895, "lon": -74.0565}, {"id": "ATL", "label": "AT", "x": 11.0, "y": 1.5, "loc": "Atlanta", "lat": 33.749, "lon": -84.388}, {"id": "DRT", "label": "DR", "x": 11.0, "y": 5.5, "loc": "Digital Realty, VA", "lat": 39.03, "lon": -77.47}, {"id": "ASH", "label": "AS", "x": 14.0, "y": 4.5, "loc": "Ashburn, VA", "lat": 39.0438, "lon": -77.4874}, {"id": "MIA", "label": "MI", "x": 14.0, "y": -0.5, "loc": "Miami", "lat": 25.7617, "lon": -80.1918}], "links": [{"a": "SNJ", "b": "LA", "ms": 3.1311911098206497, "km": 491.6}, {"a": "SNJ", "b": "DEN", "ms": 9.499185795893633, "km": 1491.2}, {"a": "SNJ", "b": "DRY", "ms": 9.555634561657184, "km": 1500.1}, {"a": "LA", "b": "HOU", "ms": 14.053901860646421, "km": 2206.3}, {"a": "LA", "b": "DEN", "ms": 8.50724013697294, "km": 1335.5}, {"a": "DEN", "b": "DRY", "ms": 0.130455891334297, "km": 20.5}, {"a": "DEN", "b": "CHI", "ms": 9.412974068644429, "km": 1477.7}, {"a": "DRY", "b": "HAL1", "ms": 16.553322224112794, "km": 2598.6}, {"a": "DRY", "b": "DAL", "ms": 6.666928154329632, "km": 1046.6}, {"a": "CHI", "b": "DAL", "ms": 8.248865118593928, "km": 1295.0}, {"a": "CHI", "b": "SEC1", "ms": 7.2523653384257365, "km": 1138.5}, {"a": "CHI", "b": "ASH", "ms": 5.818446664564938, "km": 913.4}, {"a": "CHI", "b": "ATL", "ms": 6.035617305877635, "km": 947.5}, {"a": "HAL1", "b": "SEC1", "ms": 0.07292744972378279, "km": 11.4}, {"a": "HAL1", "b": "DRT", "ms": 2.1612599369595173, "km": 339.3}, {"a": "DAL", "b": "HOU", "ms": 2.3045128944167, "km": 361.8}, {"a": "HOU", "b": "ATL", "ms": 7.187039487672552, "km": 1128.3}, {"a": "HOU", "b": "MIA", "ms": 9.916780959402312, "km": 1556.8}, {"a": "SEC1", "b": "DRT", "ms": 2.2341670213851534, "km": 350.7}, {"a": "ATL", "b": "DRT", "ms": 5.432882936168605, "km": 852.9}, {"a": "ATL", "b": "ASH", "ms": 5.432179515019397, "km": 852.8}, {"a": "ATL", "b": "MIA", "ms": 6.216374861316501, "km": 975.9}, {"a": "DRT", "b": "ASH", "ms": 0.013681657924985942, "km": 2.1}, {"a": "ASH", "b": "MIA", "ms": 9.544504255468318, "km": 1498.4}], "skew_ms": 10.0, "route_factor": 1.3, "fiber": 4.9};
+const DATA = {"nodes": [{"id": "A1", "label": "A1", "x": 0.0, "y": 6.0}, {"id": "A2", "label": "A2", "x": 0.0, "y": 2.0}, {"id": "A3", "label": "A3", "x": 4.0, "y": 7.0}, {"id": "A4", "label": "A4", "x": 4.0, "y": 4.0}, {"id": "A7", "label": "A7", "x": 8.0, "y": 0.0}, {"id": "A6", "label": "A6", "x": 8.0, "y": 8.0}, {"id": "A10", "label": "A10", "x": 12.0, "y": 9.5}, {"id": "A5", "label": "A5", "x": 7.0, "y": 2.0}, {"id": "A13", "label": "A13", "x": 15.0, "y": 8.5}, {"id": "A11", "label": "A11", "x": 14.0, "y": 4.5}, {"id": "A9", "label": "A9", "x": 11.0, "y": 1.5}, {"id": "A8", "label": "A8", "x": 11.0, "y": 5.5}, {"id": "A12", "label": "A12", "x": 14.0, "y": -0.5}], "metro": [{"a": "A8", "b": "A11", "km": 2.1}, {"a": "A10", "b": "A13", "km": 11.4}, {"a": "A3", "b": "A4", "km": 20.5}], "links": [{"a": "A1", "b": "A2", "ms": 3.1314920000000006, "km": 491.6}, {"a": "A1", "b": "A3", "ms": 9.498944000000002, "km": 1491.2}, {"a": "A1", "b": "A4", "ms": 9.555637, "km": 1500.1}, {"a": "A2", "b": "A7", "ms": 14.054131000000003, "km": 2206.3}, {"a": "A2", "b": "A3", "ms": 8.507135, "km": 1335.5}, {"a": "A3", "b": "A4", "ms": 0.130585, "km": 20.5}, {"a": "A3", "b": "A6", "ms": 9.412949000000003, "km": 1477.7}, {"a": "A4", "b": "A10", "ms": 16.553082000000003, "km": 2598.6}, {"a": "A4", "b": "A5", "ms": 6.666842000000001, "km": 1046.6}, {"a": "A7", "b": "A5", "ms": 2.304666, "km": 361.8}, {"a": "A7", "b": "A9", "ms": 7.187271000000001, "km": 1128.3}, {"a": "A7", "b": "A12", "ms": 9.916816, "km": 1556.8}, {"a": "A6", "b": "A5", "ms": 8.249150000000002, "km": 1295.0}, {"a": "A6", "b": "A13", "ms": 7.252245, "km": 1138.5}, {"a": "A6", "b": "A11", "ms": 5.818358000000001, "km": 913.4}, {"a": "A6", "b": "A9", "ms": 6.035575000000001, "km": 947.5}, {"a": "A10", "b": "A13", "ms": 0.07261800000000002, "km": 11.4}, {"a": "A10", "b": "A8", "ms": 2.161341, "km": 339.3}, {"a": "A13", "b": "A8", "ms": 2.2339590000000005, "km": 350.7}, {"a": "A11", "b": "A9", "ms": 5.432335999999999, "km": 852.8}, {"a": "A11", "b": "A8", "ms": 0.013377000000000002, "km": 2.1}, {"a": "A11", "b": "A12", "ms": 9.544808000000002, "km": 1498.4}, {"a": "A9", "b": "A8", "ms": 5.432973, "km": 852.9}, {"a": "A9", "b": "A12", "ms": 6.216483000000001, "km": 975.9}], "skew_ms": 10.0, "route_factor": 1.3, "fiber": 4.9};
 
 /* ---- engine: same rules as te_paths.py ---- */
-function gcKm(p, q) {
-  const r = Math.PI / 180, [la1, lo1] = [p[0] * r, p[1] * r], [la2, lo2] = [q[0] * r, q[1] * r];
-  const h = Math.sin((la2 - la1) / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin((lo2 - lo1) / 2) ** 2;
-  return 2 * 6371 * Math.asin(Math.sqrt(h));
-}
 function buildEngine(data) {
   const adj = {}, ms = {}, nodes = {};
   data.nodes.forEach(n => { adj[n.id] = []; nodes[n.id] = n; });
@@ -200,10 +195,7 @@ function buildEngine(data) {
     const g = {}; data.nodes.forEach(n => g[n.id] = n.id);
     const root = n => { while (g[n] !== n) n = g[n]; return n; };
     if (km > 0) {
-      for (let i = 0; i < data.nodes.length; i++) for (let j = i + 1; j < data.nodes.length; j++) {
-        const u = data.nodes[i], v = data.nodes[j];
-        if (gcKm([u.lat, u.lon], [v.lat, v.lon]) <= km) g[root(u.id)] = root(v.id);
-      }
+      data.metro.forEach(m => { if (m.km <= km) g[root(m.a)] = root(m.b); });
     }
     const out = {}; data.nodes.forEach(n => out[n.id] = root(n.id)); return out;
   }
@@ -266,12 +258,12 @@ function buildEngine(data) {
   const $ = id => document.getElementById(id);
   const fmt = v => v < 1 ? v.toFixed(2) : v.toFixed(1);
   const fmt2 = v => v.toFixed(2);
-  const byLabel = [...DATA.nodes].sort((x, y) => x.id.localeCompare(y.id));
-  const state = { a: "SEC1", z: "LA", skew: DATA.skew_ms, metro: false, choice: null, next: "a" };
+  const byLabel = [...DATA.nodes].sort((x, y) => x.id.localeCompare(y.id, undefined, { numeric: true }));
+  const state = { a: "A13", z: "A2", skew: DATA.skew_ms, metro: false, choice: null, next: "a" };
 
   ["sel-a", "sel-z"].forEach(id => {
     $(id).innerHTML = byLabel.map(n =>
-      `<option value="${n.id}">${n.label} · ${n.id} · ${n.loc}</option>`).join("");
+      `<option value="${n.id}">${n.id}</option>`).join("");
   });
   $("skew").value = state.skew;
 
@@ -298,10 +290,10 @@ function buildEngine(data) {
   DATA.nodes.forEach(n => {
     const [x, y] = P(n);
     const g = el("g", { class: "nd", tabindex: "0", role: "button",
-                        "aria-label": `${n.id}, ${n.loc}` }, gNodes);
+                        "aria-label": `Site ${n.id}` }, gNodes);
     el("circle", { cx: x, cy: y, r: 19 }, g);
     const t = el("text", { x, y }, g); t.textContent = n.label;
-    const tt = el("title", {}, g); tt.textContent = `${n.id} · ${n.loc}`;
+    const tt = el("title", {}, g); tt.textContent = `Site ${n.id}`;
     const pick = () => clickNode(n.id);
     g.addEventListener("click", pick);
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
@@ -325,7 +317,7 @@ function buildEngine(data) {
   $("metro").addEventListener("change", e => { state.metro = e.target.checked; state.choice = null; render(); });
 
   function hops(p) {
-    return p.map(id => `<span class="hop" title="${eng.nodes[id].loc}">${id}</span>`).join('<span class="arrow">→</span>');
+    return p.map(id => `<span class="hop">${id}</span>`).join('<span class="arrow">→</span>');
   }
   function legHTML(name, cls, leg) {
     if (!leg) return `<div class="leg-head"><h2>${name}</h2></div><p class="meta">No path.</p>`;
@@ -420,7 +412,7 @@ function buildEngine(data) {
   }
 
   $("foot").textContent = `Latency is an estimate: great-circle distance × ${DATA.route_factor} route factor × ${DATA.fiber} µs/km in fiber, one way, propagation only. ` +
-    `Skew is the delay difference between path A and path B that the 2022-7 receivers must buffer. The 25 km option groups nearby POPs (DRT/ASH, HAL1/SEC1, DEN/DRY) so A and B can't both rely on the same metro.`;
+    `Skew is the delay difference between path A and path B that the 2022-7 receivers must buffer. The 25 km option groups nearby POPs (A8/A11, A10/A13, A3/A4) so A and B can't both rely on the same metro.`;
   render();
 })();
 </script>

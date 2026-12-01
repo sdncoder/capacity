@@ -5,7 +5,7 @@ Builds one LSP plan for every POP pair (78 flows, 156 LSPs):
 
   * LSP A and LSP B carry the same video. Their primary paths are diverse from
     source to destination: no shared link, no shared transit POP, and no two
-    transit POPs in the same metro (DRT/ASH, HAL1/SEC1, DEN/DRY within 25 km).
+    transit POPs in the same metro (A8/A11, A10/A13, A3/A4 within 25 km).
   * A/B skew on the primary paths stays within the skew budget (10 ms).
   * Each flow also gets a standby path C that shares no link with A or B
     (and no transit POP where possible). Both LSPs carry C as a pre-signalled
@@ -270,7 +270,7 @@ def main(argv=None):
 
     # ---- per-LSP rows
     rows, flow_rows = [], []
-    for n, f in enumerate(flows, 1):
+    for n, f in enumerate(sorted(flows, key=lambda f: (bm.site_key(f[0]), bm.site_key(f[1]))), 1):
         a, z = f
         c = cands[f][choice[f]]
         A, B, C = c["A"], c["B"], c["C"]
@@ -321,7 +321,7 @@ def main(argv=None):
     R = []
     w = R.append
     nm = lambda e: f"{e[0]}–{e[1]}"
-    fl = lambda F: " + ".join(nm(e) for e in sorted(F)) or "none"
+    fl = lambda F: " + ".join(nm(e) for e in sorted(F, key=lambda e: (bm.site_key(e[0]), bm.site_key(e[1])))) or "none"
     changed = [r for r in flow_rows if r["changed"]]
     w("2022-7-TE — TE-LSP plan")
     w(f"{len(flows)} flows, {2 * len(flows)} LSPs. Skew budget {args.skew_ms:g} ms, "

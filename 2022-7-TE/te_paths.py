@@ -19,15 +19,15 @@ Backbone1 graph (backbone5_model.py), pairs up the disjoint ones and picks:
 If no disjoint pair fits the skew budget, it returns the lowest-skew pair and
 marks it as over budget. With --metro-km, POPs within that distance of each
 other count as one site (shared risk), so A and B can't both run through, say,
-DRT and ASH on the same campus.
+A8 and A11 on the same campus.
 
 Latency is the backbone model's estimate (great-circle x 1.3 x 4.9 us/km), so
 skew here is propagation skew only.
 
 Usage
-  python te_paths.py --a SEC1 --z LA                   # PNG for one A/Z pair
-  python te_paths.py --a SE --z LA --skew-ms 5         # 2-letter labels work too
-  python te_paths.py --a SEC1 --z LA --metro-km 25     # metro shared-risk on
+  python te_paths.py --a A13 --z A2                    # PNG for one A/Z pair
+  python te_paths.py --a a13 --z a2 --skew-ms 5        # case-insensitive
+  python te_paths.py --a A13 --z A2 --metro-km 25      # metro shared-risk on
   python te_paths.py --all                             # every A/Z pair -> CSV
   python te_paths.py --html te_paths.html              # interactive A/Z picker
 """
@@ -48,10 +48,10 @@ from matplotlib.lines import Line2D
 import backbone5_model as bm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "Backbone-Split5.numbers")
+SRC = os.path.join(HERE, "backbone1.csv")
 
 SKEW_MS = 10.0        # default A/B skew budget; set to your receivers' buffer
-METRO_KM = 0.0        # 0 = off; e.g. 25 groups DRT/ASH, HAL1/SEC1, DEN/DRY
+METRO_KM = 0.0        # 0 = off; e.g. 25 groups A8/A11, A10/A13, A3/A4
 A_COLOR, B_COLOR = "#1f6fd1", "#e0711c"
 GREY = "#c4c4c4"
 INK = "#1f1f1f"
@@ -60,22 +60,16 @@ INK = "#1f1f1f"
 # ---------------------------------------------------------------- graph
 
 def load_graph(src=SRC):
-    backbone, sites = bm.load(src)
-    G, _ = bm.build_graph(backbone, sites)
+    G, _ = bm.build_graph(bm.load(src))
     return nx.Graph(G.subgraph(n for n, d in G.nodes(data=True)
                                if d["role"] == "backbone1"))
 
 
 def resolve(G, name):
-    """Accept a full POP code (SEC1) or its 2-letter label (SE)."""
-    if name in G:
-        return name
-    hits = [n for n in G if bm.node_label(n) == name.upper()]
-    if len(hits) == 1:
-        return hits[0]
-    if hits:
-        sys.exit(f"'{name}' matches {', '.join(hits)}; use the full POP code")
-    sys.exit(f"Unknown POP '{name}'. POPs: {', '.join(sorted(G))}")
+    """Accept a site ID (A13), case-insensitive."""
+    if name.upper() in G:
+        return name.upper()
+    sys.exit(f"Unknown site '{name}'. Sites: {', '.join(sorted(G, key=bm.site_key))}")
 
 
 def metro_groups(G, km):
@@ -89,8 +83,8 @@ def metro_groups(G, km):
 
     if km > 0:
         for u, v in itertools.combinations(G.nodes, 2):
-            cu, cv = G.nodes[u]["coords"], G.nodes[v]["coords"]
-            if cu and cv and bm.great_circle_km(cu, cv) <= km:
+            d = bm.metro_km(u, v)
+            if d is not None and d <= km:
                 group[root(u)] = root(v)
     return {n: root(n) for n in G}
 
@@ -244,7 +238,7 @@ def draw(G, pos, r, out):
 
 def all_pairs(G, skew_ms, metro_km, out_csv):
     rows = []
-    for a, z in itertools.combinations(sorted(G.nodes), 2):
+    for a, z in itertools.combinations(sorted(G.nodes, key=bm.site_key), 2):
         r = diverse_pair(G, a, z, skew_ms, metro_km)
         rows.append(r)
     with open(out_csv, "w", newline="") as f:
@@ -265,10 +259,9 @@ def all_pairs(G, skew_ms, metro_km, out_csv):
 
 def export_html(G, pos, template, out):
     data = dict(
-        nodes=[dict(id=n, label=bm.node_label(n), x=pos[n][0], y=pos[n][1],
-                    loc=G.nodes[n].get("location") or "",
-                    lat=G.nodes[n]["coords"][0], lon=G.nodes[n]["coords"][1])
+        nodes=[dict(id=n, label=bm.node_label(n), x=pos[n][0], y=pos[n][1])
                for n in G.nodes],
+        metro=[dict(a=a, b=b, km=km) for (a, b), km in bm.METRO_KM.items()],
         links=[dict(a=u, b=v, ms=d["latency_ms"], km=round(d["km"], 1))
                for u, v, d in G.edges(data=True)],
         skew_ms=SKEW_MS, route_factor=bm.ROUTE_FACTOR, fiber=bm.FIBER_US_PER_KM)
@@ -280,8 +273,8 @@ def export_html(G, pos, template, out):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Diverse ST 2022-7 TE paths A and B")
-    ap.add_argument("--a", help="A-end POP (code or 2-letter label)")
-    ap.add_argument("--z", help="Z-end POP (code or 2-letter label)")
+    ap.add_argument("--a", help="A-end site ID (e.g. A13)")
+    ap.add_argument("--z", help="Z-end site ID (e.g. A2)")
     ap.add_argument("--skew-ms", type=float, default=SKEW_MS,
                     help=f"max A/B delay difference (default {SKEW_MS:g})")
     ap.add_argument("--metro-km", type=float, default=METRO_KM,

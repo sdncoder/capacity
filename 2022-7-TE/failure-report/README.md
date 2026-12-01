@@ -8,27 +8,27 @@ without any link saturating when any two links fail at once?
 across the network, or **274 G on the backbone** counting both the A and B
 copies. Above that, at least one double failure pushes a link past 100G.
 
-![Worst double failure: DAL–DRY + HOU–LA](failure_worst_double.png)
+![Worst double failure: A5–A4 + A7–A2](failure_worst_double.png)
 
 ## Headline numbers
 
 | Condition | Max per flow | Video total | Carried (A + B) | Binding link | Failure that binds |
 |---|---:|---:|---:|---|---|
-| No failure | 3.23 G | 252 G | 503 G | CHI–DEN | none |
-| Any single failure | 2.27 G | 177 G | 355 G | CHI–DEN | DRY–HAL1 |
-| **Any double failure** | **1.75 G** | **137 G** | **274 G** | **CHI–DEN** | **DAL–DRY + HOU–LA** |
+| No failure | 3.23 G | 252 G | 503 G | A6–A3 | none |
+| Any single failure | 2.27 G | 177 G | 355 G | A6–A3 | A4–A10 |
+| **Any double failure** | **1.75 G** | **137 G** | **274 G** | **A6–A3** | **A5–A4 + A7–A2** |
 
 Surviving any double failure costs **46%** of the no-failure limit.
 
 ## Key findings
 
-1. **CHI–DEN is the bottleneck.** It is the busiest link in normal running
+1. **A6–A3 is the bottleneck.** It is the busiest link in normal running
    (54 G at the 1.75 G limit) and the link that saturates in 8 of the 10
    worst double failures. When southern or western links fail, rerouted
-   west–east LSPs converge on it. Adding capacity on CHI–DEN, or a second
+   west–east LSPs converge on it. Adding capacity on A6–A3, or a second
    west–east route that avoids it, raises the limit for the whole network.
-2. **ATL–HOU is next.** With CHI–DAL and CHI–DEN both down it reaches 81 G
-   at the limit, the worst case that doesn't involve CHI–DEN as the hot link.
+2. **A9–A7 is next.** With A6–A5 and A6–A3 both down it reaches 81 G
+   at the limit, the worst case that doesn't involve A6–A3 as the hot link.
 3. **No double failure splits the network.** Every POP has at least three
    links (edge connectivity 3), so all POPs stay reachable.
 4. **Single failures are hitless.** A and B are link-disjoint, so no single
@@ -39,11 +39,11 @@ Surviving any double failure costs **46%** of the no-failure limit.
 
    | Double failure | Flows losing both legs |
    |---|---:|
-   | CHI–DEN + DRY–HAL1 | 12 |
-   | ATL–HOU + CHI–DAL | 11 |
-   | CHI–DEN + HOU–LA | 11 |
-   | ATL–DRT + CHI–SEC1 | 10 |
-   | DEN–LA + HOU–LA | 10 |
+   | A6–A3 + A4–A10 | 12 |
+   | A9–A7 + A6–A5 | 11 |
+   | A6–A3 + A7–A2 | 11 |
+   | A9–A8 + A6–A13 | 10 |
+   | A3–A2 + A7–A2 | 10 |
 
 6. **Not rerouting avoids the load problem but leaves flows unprotected.**
    If failed LSPs stay down, failures only remove load and the limit stays
@@ -56,12 +56,12 @@ At 1.75 G per flow:
 
 | Double failure | Hottest link | Load | LSPs rerouted |
 |---|---|---:|---:|
-| DAL–DRY + HOU–LA | CHI–DEN | 100.0 G | 31 |
-| ATL–HOU + DRY–HAL1 | CHI–DEN | 91.2 G | 36 |
-| DAL–DRY + DRY–HAL1 | CHI–DEN | 89.5 G | 28 |
-| DRY–HAL1 + HOU–LA | CHI–DEN | 89.5 G | 33 |
-| DAL–HOU + HOU–LA | CHI–DEN | 86.0 G | 39 |
-| CHI–DAL + CHI–DEN | ATL–HOU | 80.7 G | 49 |
+| A5–A4 + A7–A2 | A6–A3 | 100.0 G | 31 |
+| A9–A7 + A4–A10 | A6–A3 | 91.2 G | 36 |
+| A5–A4 + A4–A10 | A6–A3 | 89.5 G | 28 |
+| A4–A10 + A7–A2 | A6–A3 | 89.5 G | 33 |
+| A5–A7 + A7–A2 | A6–A3 | 86.0 G | 39 |
+| A6–A5 + A6–A3 | A9–A7 | 80.7 G | 49 |
 
 ## Worst load on each link
 
@@ -72,13 +72,13 @@ single and 276 double failures):
 
 | Link | Normal | Worst | Worst when down |
 |---|---:|---:|---|
-| CHI–DEN | 54.4 G | 100.0 G | DAL–DRY + HOU–LA |
-| ATL–HOU | 38.6 G | 80.7 G | CHI–DAL + CHI–DEN |
-| DAL–DRY | 24.6 G | 78.9 G | CHI–DEN + DRY–HAL1 |
-| CHI–SEC1 | 40.4 G | 78.9 G | ASH–DRT + ATL–DRT |
-| ASH–CHI | 36.8 G | 77.2 G | CHI–SEC1 + DRY–HAL1 |
-| ASH–DRT | 31.6 G | 77.2 G | ATL–DRT + CHI–SEC1 |
-| CHI–DAL | 38.6 G | 71.9 G | CHI–DEN + DRY–HAL1 |
+| A6–A3 | 54.4 G | 100.0 G | A5–A4 + A7–A2 |
+| A9–A7 | 38.6 G | 80.7 G | A6–A5 + A6–A3 |
+| A5–A4 | 24.6 G | 78.9 G | A6–A3 + A4–A10 |
+| A6–A13 | 40.4 G | 78.9 G | A11–A8 + A9–A8 |
+| A11–A6 | 36.8 G | 77.2 G | A6–A13 + A4–A10 |
+| A11–A8 | 31.6 G | 77.2 G | A9–A8 + A6–A13 |
+| A6–A5 | 38.6 G | 71.9 G | A6–A3 + A4–A10 |
 
 The full table for all 24 links is in [`failure_report.txt`](failure_report.txt).
 
@@ -120,7 +120,7 @@ Normal running at the same load, for comparison:
 From `2022-7-TE/`:
 
 ```bash
-pip install networkx matplotlib numbers-parser
+pip install networkx matplotlib
 python te_failure.py                        # reroute policy (default)
 python te_failure.py --policy no-reroute
 python te_failure.py --demands my.csv       # columns A,Z,Gbps; answer is a multiple of the matrix

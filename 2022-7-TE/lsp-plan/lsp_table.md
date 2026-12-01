@@ -1,80 +1,80 @@
 | # | Flow | Path A (primary) | A ms | Path B (primary) | B ms | Skew ms | Standby C | C ms | Re-pathed |
 |---:|---|---|---:|---|---:|---:|---|---:|:---:|
-| 1 | ASH–ATL | ASH - ATL | 5.43 | ASH - DRT - ATL | 5.45 | 0.01 | ASH - CHI - ATL | 11.85 |  |
-| 2 | ASH–CHI | ASH - CHI | 5.82 | ASH - ATL - CHI | 11.47 | 5.65 | ASH - DRT - SEC1 - CHI | 9.50 | ✓ |
-| 3 | ASH–DAL | ASH - ATL - HOU - DAL | 14.92 | ASH - DRT - SEC1 - CHI - DAL | 17.75 | 2.83 | ASH - CHI - DEN - DRY - DAL | 22.03 | ✓ |
-| 4 | ASH–DEN | ASH - CHI - DEN | 15.23 | ASH - DRT - HAL1 - DRY - DEN | 18.86 | 3.63 | dynamic, diverse from other leg |  |  |
-| 5 | ASH–DRT | ASH - ATL - DRT | 10.87 | ASH - CHI - SEC1 - DRT | 15.30 | 4.44 | dynamic, diverse from other leg |  |  |
-| 6 | ASH–DRY | ASH - DRT - HAL1 - DRY | 18.73 | ASH - CHI - DAL - DRY | 20.73 | 2.01 | ASH - ATL - CHI - DEN - DRY | 21.01 | ✓ |
-| 7 | ASH–HAL1 | ASH - ATL - DRT - HAL1 | 13.03 | ASH - CHI - SEC1 - HAL1 | 13.14 | 0.12 | dynamic, diverse from other leg |  |  |
-| 8 | ASH–HOU | ASH - ATL - HOU | 12.62 | ASH - CHI - DAL - HOU | 16.37 | 3.75 | ASH - MIA - HOU | 19.46 |  |
-| 9 | ASH–LA | ASH - ATL - HOU - LA | 26.67 | ASH - CHI - DAL - DRY - DEN - LA | 29.37 | 2.70 | ASH - DRT - HAL1 - DRY - SNJ - LA | 31.42 | ✓ |
-| 10 | ASH–MIA | ASH - MIA | 9.54 | ASH - ATL - MIA | 11.65 | 2.10 | dynamic, diverse from other leg |  |  |
-| 11 | ASH–SEC1 | ASH - CHI - SEC1 | 13.07 | ASH - ATL - DRT - SEC1 | 13.10 | 0.03 | dynamic, diverse from other leg |  |  |
-| 12 | ASH–SNJ | ASH - DRT - HAL1 - DRY - DEN - SNJ | 28.36 | ASH - ATL - HOU - LA - SNJ | 29.80 | 1.45 | ASH - CHI - DAL - DRY - SNJ | 30.29 | ✓ |
-| 13 | ATL–CHI | ATL - CHI | 6.04 | ATL - ASH - CHI | 11.25 | 5.22 | ATL - DRT - SEC1 - CHI | 14.92 |  |
-| 14 | ATL–DAL | ATL - HOU - DAL | 9.49 | ATL - CHI - DAL | 14.28 | 4.79 | dynamic, diverse from other leg |  |  |
-| 15 | ATL–DEN | ATL - CHI - DEN | 15.45 | ATL - HOU - DAL - DRY - DEN | 16.29 | 0.84 | dynamic, diverse from other leg |  |  |
-| 16 | ATL–DRT | ATL - DRT | 5.43 | ATL - ASH - DRT | 5.45 | 0.01 | dynamic, diverse from other leg |  |  |
-| 17 | ATL–DRY | ATL - CHI - DEN - DRY | 15.58 | ATL - HOU - DAL - DRY | 16.16 | 0.58 | ATL - DRT - HAL1 - DRY | 24.15 |  |
-| 18 | ATL–HAL1 | ATL - DRT - HAL1 | 7.59 | ATL - CHI - SEC1 - HAL1 | 13.36 | 5.77 | dynamic, diverse from other leg |  |  |
-| 19 | ATL–HOU | ATL - HOU | 7.19 | ATL - MIA - HOU | 16.13 | 8.95 | ATL - CHI - DAL - HOU | 16.59 |  |
-| 20 | ATL–LA | ATL - HOU - LA | 21.24 | ATL - CHI - DEN - LA | 23.96 | 2.71 | dynamic, diverse from other leg |  |  |
-| 21 | ATL–MIA | ATL - MIA | 6.22 | ATL - ASH - MIA | 14.98 | 8.76 | dynamic, diverse from other leg |  |  |
-| 22 | ATL–SEC1 | ATL - DRT - SEC1 | 7.67 | ATL - CHI - SEC1 | 13.29 | 5.62 | ATL - ASH - DRT - HAL1 - SEC1 | 7.68 |  |
-| 23 | ATL–SNJ | ATL - HOU - LA - SNJ | 24.37 | ATL - CHI - DEN - SNJ | 24.95 | 0.58 | ATL - DRT - HAL1 - DRY - SNJ | 33.70 |  |
-| 24 | CHI–DAL | CHI - DAL | 8.25 | CHI - ATL - HOU - DAL | 15.53 | 7.28 | CHI - DEN - DRY - DAL | 16.21 |  |
-| 25 | CHI–DEN | CHI - DEN | 9.41 | CHI - DAL - DRY - DEN | 15.05 | 5.63 | dynamic, diverse from other leg |  |  |
-| 26 | CHI–DRT | CHI - SEC1 - DRT | 9.49 | CHI - ATL - DRT | 11.47 | 1.98 | CHI - ASH - DRT | 5.83 | ✓ |
-| 27 | CHI–DRY | CHI - DEN - DRY | 9.54 | CHI - DAL - DRY | 14.92 | 5.37 | dynamic, diverse from other leg |  |  |
-| 28 | CHI–HAL1 | CHI - SEC1 - HAL1 | 7.33 | CHI - ASH - DRT - HAL1 | 7.99 | 0.67 | dynamic, diverse from other leg |  |  |
-| 29 | CHI–HOU | CHI - DAL - HOU | 10.55 | CHI - ATL - HOU | 13.22 | 2.67 | dynamic, diverse from other leg |  |  |
-| 30 | CHI–LA | CHI - DEN - LA | 17.92 | CHI - DAL - HOU - LA | 24.61 | 6.69 | dynamic, diverse from other leg |  |  |
-| 31 | CHI–MIA | CHI - ATL - MIA | 12.25 | CHI - ASH - MIA | 15.36 | 3.11 | CHI - DAL - HOU - MIA | 20.47 |  |
-| 32 | CHI–SEC1 | CHI - SEC1 | 7.25 | CHI - ASH - DRT - SEC1 | 8.07 | 0.81 | CHI - ATL - DRT - HAL1 - SEC1 | 13.70 |  |
-| 33 | CHI–SNJ | CHI - DEN - SNJ | 18.91 | CHI - DAL - HOU - LA - SNJ | 27.74 | 8.83 | dynamic, diverse from other leg |  |  |
-| 34 | DAL–DEN | DAL - CHI - DEN | 17.66 | DAL - DRY - SNJ - DEN | 25.72 | 8.06 | DAL - HOU - LA - DEN | 24.87 | ✓ |
-| 35 | DAL–DRT | DAL - CHI - ASH - DRT | 14.08 | DAL - HOU - ATL - DRT | 14.92 | 0.84 | dynamic, diverse from other leg |  |  |
-| 36 | DAL–DRY | DAL - HOU - LA - SNJ - DRY | 29.05 | DAL - CHI - SEC1 - HAL1 - DRY | 32.13 | 3.08 | dynamic, diverse from other leg |  | ✓ |
-| 37 | DAL–HAL1 | DAL - CHI - SEC1 - HAL1 | 15.57 | DAL - HOU - ATL - DRT - HAL1 | 17.09 | 1.51 | DAL - DRY - HAL1 | 23.22 |  |
-| 38 | DAL–HOU | DAL - CHI - ATL - HOU | 21.47 | DAL - DRY - DEN - LA - HOU | 29.36 | 7.89 | dynamic, diverse from other leg |  |  |
-| 39 | DAL–LA | DAL - HOU - LA | 16.36 | DAL - DRY - SNJ - LA | 19.35 | 3.00 | DAL - CHI - DEN - LA | 26.17 | ✓ |
-| 40 | DAL–MIA | DAL - HOU - MIA | 12.22 | DAL - CHI - ATL - MIA | 20.50 | 8.28 | dynamic, diverse from other leg |  |  |
-| 41 | DAL–SEC1 | DAL - CHI - SEC1 | 15.50 | DAL - HOU - ATL - DRT - SEC1 | 17.16 | 1.66 | DAL - DRY - HAL1 - SEC1 | 23.29 |  |
-| 42 | DAL–SNJ | DAL - DRY - SNJ | 16.22 | DAL - HOU - LA - SNJ | 19.49 | 3.27 | dynamic, diverse from other leg |  |  |
-| 43 | DEN–DRT | DEN - DRY - HAL1 - DRT | 18.85 | DEN - CHI - ATL - DRT | 20.88 | 2.04 | dynamic, diverse from other leg |  | ✓ |
-| 44 | DEN–DRY | DEN - SNJ - DRY | 19.05 | DEN - CHI - DAL - DRY | 24.33 | 5.27 | dynamic, diverse from other leg |  |  |
-| 45 | DEN–HAL1 | DEN - DRY - HAL1 | 16.68 | DEN - CHI - SEC1 - HAL1 | 16.74 | 0.05 | dynamic, diverse from other leg |  |  |
-| 46 | DEN–HOU | DEN - LA - HOU | 22.56 | DEN - CHI - ATL - HOU | 22.64 | 0.07 | DEN - SNJ - DRY - DAL - HOU | 28.03 | ✓ |
-| 47 | DEN–LA | DEN - LA | 8.51 | DEN - SNJ - LA | 12.63 | 4.12 | dynamic, diverse from other leg |  |  |
-| 48 | DEN–MIA | DEN - DRY - DAL - HOU - MIA | 19.02 | DEN - CHI - ATL - MIA | 21.66 | 2.65 | dynamic, diverse from other leg |  |  |
-| 49 | DEN–SEC1 | DEN - CHI - SEC1 | 16.67 | DEN - DRY - HAL1 - SEC1 | 16.76 | 0.09 | dynamic, diverse from other leg |  |  |
-| 50 | DEN–SNJ | DEN - SNJ | 9.50 | DEN - LA - SNJ | 11.64 | 2.14 | DEN - DRY - SNJ | 9.69 | ✓ |
-| 51 | DRT–DRY | DRT - SEC1 - HAL1 - DRY | 18.86 | DRT - ASH - CHI - DAL - DRY | 20.75 | 1.89 | DRT - ATL - CHI - DEN - DRY | 21.01 | ✓ |
-| 52 | DRT–HAL1 | DRT - HAL1 | 2.16 | DRT - SEC1 - HAL1 | 2.31 | 0.15 | dynamic, diverse from other leg |  |  |
-| 53 | DRT–HOU | DRT - ATL - HOU | 12.62 | DRT - ASH - CHI - DAL - HOU | 16.39 | 3.77 | dynamic, diverse from other leg |  |  |
-| 54 | DRT–LA | DRT - ATL - HOU - LA | 26.67 | DRT - HAL1 - DRY - DEN - LA | 27.35 | 0.68 | DRT - ASH - CHI - DEN - SNJ - LA | 27.88 | ✓ |
-| 55 | DRT–MIA | DRT - ASH - MIA | 9.56 | DRT - ATL - MIA | 11.65 | 2.09 | dynamic, diverse from other leg |  |  |
-| 56 | DRT–SEC1 | DRT - SEC1 | 2.23 | DRT - HAL1 - SEC1 | 2.23 | 0.00 | dynamic, diverse from other leg |  |  |
-| 57 | DRT–SNJ | DRT - HAL1 - DRY - SNJ | 28.27 | DRT - ATL - HOU - LA - SNJ | 29.81 | 1.53 | DRT - ASH - CHI - DEN - SNJ | 24.74 | ✓ |
-| 58 | DRY–HAL1 | DRY - HAL1 | 16.55 | DRY - DEN - CHI - SEC1 - HAL1 | 16.87 | 0.32 | DRY - DAL - HOU - ATL - DRT - HAL1 | 23.75 |  |
-| 59 | DRY–HOU | DRY - SNJ - LA - HOU | 26.74 | DRY - DEN - CHI - ASH - ATL - HOU | 27.98 | 1.24 | DRY - HAL1 - SEC1 - CHI - DAL - HOU | 34.43 | ✓ |
-| 60 | DRY–LA | DRY - DEN - LA | 8.64 | DRY - SNJ - LA | 12.69 | 4.05 | dynamic, diverse from other leg |  |  |
-| 61 | DRY–MIA | DRY - DAL - HOU - MIA | 18.89 | DRY - DEN - CHI - ATL - MIA | 21.80 | 2.91 | DRY - HAL1 - DRT - ASH - MIA | 28.27 |  |
-| 62 | DRY–SEC1 | DRY - HAL1 - SEC1 | 16.63 | DRY - DEN - CHI - SEC1 | 16.80 | 0.17 | DRY - DAL - HOU - ATL - DRT - SEC1 | 23.83 |  |
-| 63 | DRY–SNJ | DRY - SNJ | 9.56 | DRY - DEN - SNJ | 9.63 | 0.07 | dynamic, diverse from other leg |  |  |
-| 64 | HAL1–HOU | HAL1 - DRT - ATL - HOU | 14.78 | HAL1 - SEC1 - CHI - DAL - HOU | 17.88 | 3.10 | dynamic, diverse from other leg |  |  |
-| 65 | HAL1–LA | HAL1 - DRY - DEN - LA | 25.19 | HAL1 - DRT - ATL - HOU - LA | 28.84 | 3.64 | HAL1 - SEC1 - CHI - DEN - SNJ - LA | 29.37 |  |
-| 66 | HAL1–MIA | HAL1 - DRT - ASH - MIA | 11.72 | HAL1 - SEC1 - CHI - ATL - MIA | 19.58 | 7.86 | dynamic, diverse from other leg |  |  |
-| 67 | HAL1–SEC1 | HAL1 - SEC1 | 0.07 | HAL1 - DRT - SEC1 | 4.40 | 4.32 | dynamic, diverse from other leg |  |  |
-| 68 | HAL1–SNJ | HAL1 - DRY - SNJ | 26.11 | HAL1 - DRT - ATL - HOU - LA - SNJ | 31.97 | 5.86 | HAL1 - SEC1 - CHI - DEN - SNJ | 26.24 |  |
-| 69 | HOU–LA | HOU - LA | 14.05 | HOU - DAL - DRY - DEN - LA | 17.61 | 3.56 | dynamic, diverse from other leg |  |  |
-| 70 | HOU–MIA | HOU - MIA | 9.92 | HOU - ATL - MIA | 13.40 | 3.49 | dynamic, diverse from other leg |  |  |
-| 71 | HOU–SEC1 | HOU - ATL - DRT - SEC1 | 14.85 | HOU - DAL - CHI - SEC1 | 17.81 | 2.95 | HOU - MIA - ASH - DRT - HAL1 - SEC1 | 21.71 |  |
-| 72 | HOU–SNJ | HOU - LA - SNJ | 17.19 | HOU - DAL - DRY - SNJ | 18.53 | 1.34 | dynamic, diverse from other leg |  |  |
-| 73 | LA–MIA | LA - HOU - MIA | 23.97 | LA - DEN - CHI - ATL - MIA | 30.17 | 6.20 | dynamic, diverse from other leg |  |  |
-| 74 | LA–SEC1 | LA - DEN - CHI - SEC1 | 25.17 | LA - HOU - ATL - DRT - SEC1 | 28.91 | 3.74 | LA - SNJ - DRY - HAL1 - SEC1 | 29.31 |  |
-| 75 | LA–SNJ | LA - SNJ | 3.13 | LA - DEN - SNJ | 18.01 | 14.88 ⚠ | dynamic, diverse from other leg |  |  |
-| 76 | MIA–SEC1 | MIA - ASH - DRT - SEC1 | 11.79 | MIA - ATL - CHI - SEC1 | 19.50 | 7.71 | dynamic, diverse from other leg |  |  |
-| 77 | MIA–SNJ | MIA - HOU - LA - SNJ | 27.10 | MIA - ATL - CHI - DEN - SNJ | 31.16 | 4.06 | dynamic, diverse from other leg |  |  |
-| 78 | SEC1–SNJ | SEC1 - HAL1 - DRY - SNJ | 26.18 | SEC1 - DRT - ATL - HOU - LA - SNJ | 32.04 | 5.86 | SEC1 - CHI - DEN - SNJ | 26.16 | ✓ |
+| 1 | A1–A2 | A1 - A2 | 3.13 | A1 - A3 - A2 | 18.01 | 14.87 ⚠ | dynamic, diverse from other leg |  |  |
+| 2 | A1–A3 | A1 - A3 | 9.50 | A1 - A2 - A3 | 11.64 | 2.14 | A1 - A4 - A3 | 9.69 | ✓ |
+| 3 | A1–A4 | A1 - A4 | 9.56 | A1 - A3 - A4 | 9.63 | 0.07 | dynamic, diverse from other leg |  |  |
+| 4 | A1–A5 | A1 - A4 - A5 | 16.22 | A1 - A2 - A7 - A5 | 19.49 | 3.27 | dynamic, diverse from other leg |  |  |
+| 5 | A1–A6 | A1 - A3 - A6 | 18.91 | A1 - A2 - A7 - A5 - A6 | 27.74 | 8.83 | dynamic, diverse from other leg |  |  |
+| 6 | A1–A7 | A1 - A2 - A7 | 17.19 | A1 - A4 - A5 - A7 | 18.53 | 1.34 | dynamic, diverse from other leg |  |  |
+| 7 | A1–A8 | A1 - A4 - A10 - A8 | 28.27 | A1 - A2 - A7 - A9 - A8 | 29.81 | 1.54 | A1 - A3 - A6 - A11 - A8 | 24.74 | ✓ |
+| 8 | A1–A9 | A1 - A2 - A7 - A9 | 24.37 | A1 - A3 - A6 - A9 | 24.95 | 0.57 | A1 - A4 - A10 - A8 - A9 | 33.70 |  |
+| 9 | A1–A10 | A1 - A4 - A5 - A6 - A13 - A10 | 31.80 | A1 - A2 - A7 - A9 - A8 - A10 | 31.97 | 0.17 | A1 - A3 - A4 - A10 | 26.18 | ✓ |
+| 10 | A1–A11 | A1 - A3 - A4 - A10 - A8 - A11 | 28.36 | A1 - A2 - A7 - A9 - A11 | 29.81 | 1.45 | A1 - A4 - A5 - A6 - A11 | 30.29 | ✓ |
+| 11 | A1–A12 | A1 - A2 - A7 - A12 | 27.10 | A1 - A3 - A6 - A9 - A12 | 31.16 | 4.06 | dynamic, diverse from other leg |  |  |
+| 12 | A1–A13 | A1 - A4 - A10 - A13 | 26.18 | A1 - A2 - A7 - A9 - A8 - A13 | 32.04 | 5.86 | A1 - A3 - A6 - A13 | 26.16 | ✓ |
+| 13 | A2–A3 | A2 - A3 | 8.51 | A2 - A1 - A3 | 12.63 | 4.12 | dynamic, diverse from other leg |  |  |
+| 14 | A2–A4 | A2 - A3 - A4 | 8.64 | A2 - A1 - A4 | 12.69 | 4.05 | dynamic, diverse from other leg |  |  |
+| 15 | A2–A5 | A2 - A7 - A5 | 16.36 | A2 - A1 - A4 - A5 | 19.35 | 3.00 | A2 - A3 - A6 - A5 | 26.17 | ✓ |
+| 16 | A2–A6 | A2 - A3 - A6 | 17.92 | A2 - A7 - A5 - A6 | 24.61 | 6.69 | dynamic, diverse from other leg |  |  |
+| 17 | A2–A7 | A2 - A7 | 14.05 | A2 - A3 - A4 - A5 - A7 | 17.61 | 3.56 | dynamic, diverse from other leg |  |  |
+| 18 | A2–A8 | A2 - A7 - A9 - A8 | 26.67 | A2 - A3 - A4 - A10 - A8 | 27.35 | 0.68 | A2 - A1 - A3 - A6 - A11 - A8 | 27.88 | ✓ |
+| 19 | A2–A9 | A2 - A7 - A9 | 21.24 | A2 - A3 - A6 - A9 | 23.96 | 2.71 | dynamic, diverse from other leg |  |  |
+| 20 | A3–A4 | A3 - A1 - A4 | 19.05 | A3 - A6 - A5 - A4 | 24.33 | 5.27 | dynamic, diverse from other leg |  |  |
+| 21 | A3–A5 | A3 - A6 - A5 | 17.66 | A3 - A1 - A4 - A5 | 25.72 | 8.06 | A3 - A2 - A7 - A5 | 24.87 | ✓ |
+| 22 | A3–A6 | A3 - A6 | 9.41 | A3 - A4 - A5 - A6 | 15.05 | 5.63 | dynamic, diverse from other leg |  |  |
+| 23 | A3–A7 | A3 - A2 - A7 | 22.56 | A3 - A6 - A9 - A7 | 22.64 | 0.07 | A3 - A1 - A4 - A5 - A7 | 28.03 | ✓ |
+| 24 | A3–A8 | A3 - A4 - A10 - A8 | 18.85 | A3 - A6 - A9 - A8 | 20.88 | 2.04 | dynamic, diverse from other leg |  | ✓ |
+| 25 | A3–A9 | A3 - A6 - A9 | 15.45 | A3 - A4 - A5 - A7 - A9 | 16.29 | 0.84 | dynamic, diverse from other leg |  |  |
+| 26 | A4–A5 | A4 - A1 - A2 - A7 - A5 | 29.05 | A4 - A10 - A13 - A6 - A5 | 32.13 | 3.08 | dynamic, diverse from other leg |  | ✓ |
+| 27 | A4–A6 | A4 - A3 - A6 | 9.54 | A4 - A5 - A6 | 14.92 | 5.37 | dynamic, diverse from other leg |  |  |
+| 28 | A4–A7 | A4 - A1 - A2 - A7 | 26.74 | A4 - A3 - A6 - A11 - A9 - A7 | 27.98 | 1.24 | A4 - A10 - A13 - A6 - A5 - A7 | 34.43 | ✓ |
+| 29 | A4–A8 | A4 - A10 - A8 | 18.71 | A4 - A5 - A6 - A11 - A8 | 20.75 | 2.03 | A4 - A3 - A6 - A13 - A8 | 19.03 | ✓ |
+| 30 | A4–A9 | A4 - A3 - A6 - A9 | 15.58 | A4 - A5 - A7 - A9 | 16.16 | 0.58 | A4 - A10 - A8 - A9 | 24.15 |  |
+| 31 | A5–A6 | A5 - A6 | 8.25 | A5 - A7 - A9 - A6 | 15.53 | 7.28 | A5 - A4 - A3 - A6 | 16.21 |  |
+| 32 | A5–A7 | A5 - A6 - A9 - A7 | 21.47 | A5 - A4 - A3 - A2 - A7 | 29.36 | 7.89 | dynamic, diverse from other leg |  |  |
+| 33 | A5–A8 | A5 - A7 - A9 - A8 | 14.92 | A5 - A6 - A13 - A8 | 17.74 | 2.81 | A5 - A4 - A3 - A6 - A11 - A8 | 22.04 | ✓ |
+| 34 | A5–A9 | A5 - A7 - A9 | 9.49 | A5 - A6 - A9 | 14.28 | 4.79 | dynamic, diverse from other leg |  |  |
+| 35 | A6–A7 | A6 - A5 - A7 | 10.55 | A6 - A9 - A7 | 13.22 | 2.67 | dynamic, diverse from other leg |  |  |
+| 36 | A6–A8 | A6 - A13 - A8 | 9.49 | A6 - A9 - A8 | 11.47 | 1.98 | A6 - A11 - A8 | 5.83 | ✓ |
+| 37 | A6–A9 | A6 - A9 | 6.04 | A6 - A11 - A9 | 11.25 | 5.22 | A6 - A13 - A10 - A8 - A9 | 14.92 |  |
+| 38 | A7–A8 | A7 - A9 - A8 | 12.62 | A7 - A5 - A6 - A11 - A8 | 16.39 | 3.77 | dynamic, diverse from other leg |  |  |
+| 39 | A7–A9 | A7 - A9 | 7.19 | A7 - A12 - A9 | 16.13 | 8.95 | A7 - A5 - A6 - A9 | 16.59 |  |
+| 40 | A8–A9 | A8 - A9 | 5.43 | A8 - A11 - A9 | 5.45 | 0.01 | dynamic, diverse from other leg |  |  |
+| 41 | A10–A2 | A10 - A4 - A3 - A2 | 25.19 | A10 - A8 - A9 - A7 - A2 | 28.84 | 3.64 | A10 - A13 - A6 - A3 - A1 - A2 | 29.37 |  |
+| 42 | A10–A3 | A10 - A4 - A3 | 16.68 | A10 - A13 - A6 - A3 | 16.74 | 0.05 | dynamic, diverse from other leg |  |  |
+| 43 | A10–A4 | A10 - A4 | 16.55 | A10 - A13 - A6 - A3 - A4 | 16.87 | 0.32 | A10 - A8 - A9 - A7 - A5 - A4 | 23.75 |  |
+| 44 | A10–A5 | A10 - A13 - A6 - A5 | 15.57 | A10 - A8 - A9 - A7 - A5 | 17.09 | 1.51 | A10 - A4 - A5 | 23.22 |  |
+| 45 | A10–A6 | A10 - A13 - A6 | 7.32 | A10 - A8 - A11 - A6 | 7.99 | 0.67 | dynamic, diverse from other leg |  |  |
+| 46 | A10–A7 | A10 - A8 - A9 - A7 | 14.78 | A10 - A13 - A6 - A5 - A7 | 17.88 | 3.10 | dynamic, diverse from other leg |  |  |
+| 47 | A10–A8 | A10 - A8 | 2.16 | A10 - A13 - A8 | 2.31 | 0.15 | dynamic, diverse from other leg |  |  |
+| 48 | A10–A9 | A10 - A8 - A9 | 7.59 | A10 - A13 - A6 - A9 | 13.36 | 5.77 | dynamic, diverse from other leg |  |  |
+| 49 | A10–A11 | A10 - A8 - A9 - A11 | 13.03 | A10 - A13 - A6 - A11 | 13.14 | 0.12 | dynamic, diverse from other leg |  |  |
+| 50 | A10–A12 | A10 - A8 - A11 - A12 | 11.72 | A10 - A13 - A6 - A9 - A12 | 19.58 | 7.86 | dynamic, diverse from other leg |  |  |
+| 51 | A10–A13 | A10 - A13 | 0.07 | A10 - A8 - A13 | 4.40 | 4.32 | dynamic, diverse from other leg |  |  |
+| 52 | A11–A2 | A11 - A6 - A3 - A2 | 23.74 | A11 - A9 - A7 - A2 | 26.67 | 2.94 | A11 - A8 - A10 - A4 - A1 - A2 | 31.41 |  |
+| 53 | A11–A3 | A11 - A6 - A3 | 15.23 | A11 - A8 - A10 - A4 - A3 | 18.86 | 3.63 | dynamic, diverse from other leg |  |  |
+| 54 | A11–A4 | A11 - A8 - A13 - A10 - A4 | 18.87 | A11 - A6 - A5 - A4 | 20.73 | 1.86 | A11 - A9 - A6 - A3 - A4 | 21.01 | ✓ |
+| 55 | A11–A5 | A11 - A6 - A5 | 14.07 | A11 - A9 - A7 - A5 | 14.92 | 0.86 | dynamic, diverse from other leg |  |  |
+| 56 | A11–A6 | A11 - A6 | 5.82 | A11 - A9 - A6 | 11.47 | 5.65 | A11 - A8 - A10 - A13 - A6 | 9.50 | ✓ |
+| 57 | A11–A7 | A11 - A9 - A7 | 12.62 | A11 - A6 - A5 - A7 | 16.37 | 3.75 | A11 - A12 - A7 | 19.46 |  |
+| 58 | A11–A8 | A11 - A9 - A8 | 10.87 | A11 - A6 - A13 - A8 | 15.30 | 4.44 | dynamic, diverse from other leg |  | ✓ |
+| 59 | A11–A9 | A11 - A9 | 5.43 | A11 - A8 - A9 | 5.45 | 0.01 | A11 - A6 - A9 | 11.85 |  |
+| 60 | A11–A12 | A11 - A12 | 9.54 | A11 - A9 - A12 | 11.65 | 2.10 | dynamic, diverse from other leg |  |  |
+| 61 | A11–A13 | A11 - A6 - A13 | 13.07 | A11 - A9 - A8 - A13 | 13.10 | 0.03 | dynamic, diverse from other leg |  | ✓ |
+| 62 | A12–A2 | A12 - A7 - A2 | 23.97 | A12 - A9 - A6 - A3 - A2 | 30.17 | 6.20 | dynamic, diverse from other leg |  |  |
+| 63 | A12–A3 | A12 - A7 - A5 - A4 - A3 | 19.02 | A12 - A9 - A6 - A3 | 21.67 | 2.65 | dynamic, diverse from other leg |  |  |
+| 64 | A12–A4 | A12 - A7 - A5 - A4 | 18.89 | A12 - A9 - A6 - A3 - A4 | 21.80 | 2.91 | A12 - A11 - A8 - A10 - A4 | 28.27 |  |
+| 65 | A12–A5 | A12 - A7 - A5 | 12.22 | A12 - A9 - A6 - A5 | 20.50 | 8.28 | dynamic, diverse from other leg |  |  |
+| 66 | A12–A6 | A12 - A9 - A6 | 12.25 | A12 - A11 - A6 | 15.36 | 3.11 | A12 - A7 - A5 - A6 | 20.47 |  |
+| 67 | A12–A7 | A12 - A7 | 9.92 | A12 - A9 - A7 | 13.40 | 3.49 | dynamic, diverse from other leg |  |  |
+| 68 | A12–A8 | A12 - A11 - A8 | 9.56 | A12 - A9 - A8 | 11.65 | 2.09 | dynamic, diverse from other leg |  |  |
+| 69 | A12–A9 | A12 - A9 | 6.22 | A12 - A11 - A9 | 14.98 | 8.76 | dynamic, diverse from other leg |  |  |
+| 70 | A12–A13 | A12 - A11 - A8 - A13 | 11.79 | A12 - A9 - A6 - A13 | 19.50 | 7.71 | dynamic, diverse from other leg |  | ✓ |
+| 71 | A13–A2 | A13 - A6 - A3 - A2 | 25.17 | A13 - A8 - A9 - A7 - A2 | 28.91 | 3.74 | A13 - A10 - A4 - A1 - A2 | 29.31 | ✓ |
+| 72 | A13–A3 | A13 - A6 - A3 | 16.67 | A13 - A10 - A4 - A3 | 16.76 | 0.09 | dynamic, diverse from other leg |  |  |
+| 73 | A13–A4 | A13 - A10 - A4 | 16.63 | A13 - A6 - A3 - A4 | 16.80 | 0.17 | A13 - A8 - A9 - A7 - A5 - A4 | 23.83 |  |
+| 74 | A13–A5 | A13 - A6 - A5 | 15.50 | A13 - A8 - A9 - A7 - A5 | 17.16 | 1.66 | A13 - A10 - A4 - A5 | 23.29 | ✓ |
+| 75 | A13–A6 | A13 - A6 | 7.25 | A13 - A8 - A11 - A6 | 8.07 | 0.81 | A13 - A10 - A8 - A9 - A6 | 13.70 | ✓ |
+| 76 | A13–A7 | A13 - A8 - A9 - A7 | 14.85 | A13 - A6 - A5 - A7 | 17.81 | 2.95 | A13 - A10 - A8 - A11 - A12 - A7 | 21.71 | ✓ |
+| 77 | A13–A8 | A13 - A10 - A8 | 2.23 | A13 - A8 | 2.23 | 0.00 | dynamic, diverse from other leg |  |  |
+| 78 | A13–A9 | A13 - A8 - A9 | 7.67 | A13 - A6 - A9 | 13.29 | 5.62 | A13 - A10 - A8 - A11 - A9 | 7.68 | ✓ |

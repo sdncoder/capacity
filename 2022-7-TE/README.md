@@ -21,7 +21,7 @@ video over traffic-engineering LSPs:
 | `te_paths_template.html` | Page template; `te_paths.py --html` embeds the graph into it |
 | `backbone5_model.py` | Backbone1 NetworkX model and map |
 | `backbone5_model.png` | Backbone1 map with per-link latency |
-| `Backbone-Split5.numbers` | Source data (`BackboneSplit` and `Backbone1` sheets) |
+| `backbone1.csv` | Source data: one row per link (`a`, `z`, `links`, `bw`, `km`) |
 | `lsp_plan.py` | Optimized ST 2022-7 TE-LSP plan for all 78 POP pairs |
 | `lsp-plan/` | LSP plan: per-flow table, 156-LSP CSV, optimization summary and risks |
 | `failure-report/` | Double link failure report with summary README |
@@ -39,7 +39,7 @@ link failure cases.
 
 **Design**
 - **Diverse end to end**: A and B share no link, no transit POP and no metro
-  site (DRT/ASH, HAL1/SEC1 and DEN/DRY each count as one site).
+  site (A8/A11, A10/A13 and A3/A4 each count as one site).
 - **Skew**: A/B delay difference within 10 ms on the primary paths.
 - **Standby**: 34 flows get a pre-signalled standby path that shares no link
   with A or B and stays within the skew budget. The other 44 re-signal on the
@@ -58,9 +58,9 @@ At 2.38 G per LSP no 100G link saturates under any double link failure, a
 36% gain. Reserved bandwidth (primaries plus standby) peaks at 79 G.
 
 **Optimization**
-1. **Load spread off CHI–DEN**: among diverse pairs within the skew budget
+1. **Load spread off A6–A3**: among diverse pairs within the skew budget
    and at most 3 ms slower than the fastest, the optimizer picked the
-   combination with the lowest worst-case link load. 17 of 78 flows moved off
+   combination with the lowest worst-case link load. 25 of 78 flows moved off
    their lowest-latency pair.
 2. **Reroutes stay diverse**: a failed LSP moves to its standby or to a path
    avoiding the other leg, so when failures happen one after another no double
@@ -74,11 +74,11 @@ At 2.38 G per LSP no 100G link saturates under any double link failure, a
   failures. Mapping real shared-risk groups (conduits, carriers, buildings)
   is the main fix.
 - **Skew after a single failure**: for 40 flows a reroute can push A/B skew
-  over 10 ms (worst 33 ms on HAL1–SEC1), leaving the flow unprotected until
+  over 10 ms (worst 33 ms on A10–A13), leaving the flow unprotected until
   repair. Larger receiver buffers or a non-diverse reroute for metro-adjacent
   pairs would fix it.
-- **LA–SNJ** has no diverse pair within 10 ms (14.6 ms skew).
-- **No headroom at 2.38 G**: CHI–DEN and ATL–HOU reach 100% in their worst
+- **A2–A1** has no diverse pair within 10 ms (14.6 ms skew).
+- **No headroom at 2.38 G**: A6–A3 and A9–A7 reach 100% in their worst
   double failures, so 2.38 G is the admission limit and these two links are
   the first to upgrade.
 - **Model assumptions**: one equal flow per POP pair and estimated latency.
@@ -98,8 +98,8 @@ one clean stream from whichever packets arrive. `te_paths.py` plans those two
 legs between any A-end and Z-end POP on Backbone1:
 
 - **Diversity**: path A and path B share no POP and no link between the ends.
-  With `--metro-km 25`, POPs within 25 km count as one site (DRT/ASH,
-  HAL1/SEC1, DEN/DRY), so A and B can't both rely on the same metro.
+  With `--metro-km 25`, POPs within 25 km count as one site (A8/A11,
+  A10/A13, A3/A4), so A and B can't both rely on the same metro.
 - **Skew**: the delay difference between A and B must fit the receivers'
   buffer, set with `--skew-ms` (default 10 ms; set it to your receivers).
 - **Choice**: every simple path is enumerated; among disjoint pairs within the
@@ -118,22 +118,22 @@ engine gives the same answer as `te_paths.py` for all 78 A/Z pairs.
 ### Command line
 
 ```bash
-pip install networkx matplotlib numpy numbers-parser
-python te_paths.py --a SEC1 --z LA                 # PNG in output/
-python te_paths.py --a SE --z LA --skew-ms 5       # 2-letter labels work (DR is ambiguous)
-python te_paths.py --a SEC1 --z ASH --metro-km 25  # metro shared-risk on
+pip install networkx matplotlib numpy
+python te_paths.py --a A13 --z A2                 # PNG in output/
+python te_paths.py --a A13 --z A2 --skew-ms 5      # tighter skew budget
+python te_paths.py --a A13 --z A11 --metro-km 25   # metro shared-risk on
 python te_paths.py --all                           # every A/Z pair -> output/te_paths_all_pairs.csv
 python te_paths.py --html te_paths.html            # rebuild the interactive planner
 ```
 
-![SEC1 to LA from the command line](output/te_paths_SEC1_LA.png)
+![A13 to A2 from the command line](output/te_paths_A13_A2.png)
 
 ### Findings at a 10 ms skew budget
 
 - 77 of 78 A/Z pairs have a diverse pair within budget.
-- **LA–SNJ** does not: the best diverse pair is 18.0 / 32.6 ms (14.6 ms skew),
-  because the only short route is the direct LA–SNJ link.
-- Short direct links force long equal-skew pairs elsewhere: DAL–HOU uses
+- **A2–A1** does not: the best diverse pair is 18.0 / 32.6 ms (14.6 ms skew),
+  because the only short route is the direct A2–A1 link.
+- Short direct links force long equal-skew pairs elsewhere: A5–A7 uses
   21.5 / 29.4 ms rather than the 2.3 ms direct link.
 
 ## Double link failure analysis
@@ -159,15 +159,15 @@ link failures?
 
 | Condition | Max per flow | Video total | Carried (A + B) | Binding case |
 |---|---:|---:|---:|---|
-| No failure | 3.23 G | 252 G | 503 G | CHI–DEN |
-| Any single failure | 2.27 G | 177 G | 355 G | CHI–DEN with DRY–HAL1 down |
-| **Any double failure** | **1.75 G** | **137 G** | **274 G** | CHI–DEN with DAL–DRY + HOU–LA down |
+| No failure | 3.23 G | 252 G | 503 G | A6–A3 |
+| Any single failure | 2.27 G | 177 G | 355 G | A6–A3 with A4–A10 down |
+| **Any double failure** | **1.75 G** | **137 G** | **274 G** | A6–A3 with A5–A4 + A7–A2 down |
 
 Findings (reroute policy):
 - **Keep each flow at or below 1.75 Gbps** (137 G of video, 274 G carried
   with both copies) and no 100G link saturates under any double failure.
   Surviving double failures costs 46% of the no-failure limit.
-- **CHI–DEN is the bottleneck.** It carries the most load in normal running
+- **A6–A3 is the bottleneck.** It carries the most load in normal running
   (54 G at the limit) and is the link that saturates in 8 of the 10 worst
   double failures, because rerouted west–east LSPs converge on it.
 - **No double failure splits the network** (edge connectivity 3), but in 174
@@ -190,28 +190,29 @@ python te_failure.py --policy no-reroute
 
 ## Backbone1 model
 
-Built from the `BackboneSplit` sheet of `Backbone-Split5.numbers`. Started as
-a copy of `network-graphs/backbone5`; the Edge sites and Backbone2 are not
+Built from `backbone1.csv`: 13 sites, **A1–A13**, numbered west to east (then
+north to south) across the schematic. Site names are anonymized and match the
+numbering in `network-graphs/backbone6`. The Edge sites and Backbone2 are not
 included.
 
 ![Backbone1 map](backbone5_model.png)
 
 | Element | Style |
 |---|---|
-| Backbone1 sites (13) | White nodes, dark outline, labelled with the first 2 letters of the POP code |
+| Backbone1 sites (13) | White nodes, dark outline, labelled with the site ID |
 | Backbone1 links (24) | Straight lines, labelled with estimated one-way latency |
 
 Every run checks that each line clears every node it doesn't terminate on
 (`Line visibility: all clear`).
 
 ```bash
-python backbone5_model.py Backbone-Split5.numbers backbone5_model.png
+python backbone5_model.py backbone1.csv backbone5_model.png
 ```
 
 ### Latency estimate
 
 ```
-latency_ms = great_circle_km × 1.3 (route factor) × 4.9 µs/km (fiber) / 1000
+latency_ms = km × 1.3 (route factor) × 4.9 µs/km (fiber) / 1000
 ```
 
 Fiber propagation only; equipment, queueing and serialization delay are
@@ -220,13 +221,9 @@ excluded, so real skew will be somewhat different.
 ### Editing
 
 - `BACKBONE_POS`: schematic positions of the Backbone1 sites
-- `CLOUDS`: optional cloud on-ramps (homing sites, position, coordinates); none are defined
-- `node_label()`: node label rule (first 2 letters of the POP code); DRY and DRT both show as DR
+- `backbone1.csv`: links, link count, bandwidth and great-circle km per link
+- `METRO_KM`: site pairs in the same metro, used by `--metro-km`
+- `CLOUDS`: optional cloud on-ramps (homing sites, position, km per homing link); none are defined
+- `node_label()`: node label rule (the site ID)
 - `LABEL_POS`: per-link latency label positions
 - `ROUTE_FACTOR`, `FIBER_US_PER_KM`: latency model
-
-### Data handling
-
-- Duplicate rows on the sheet (DRT–HAL1, CHI–ATL) are drawn once.
-- The Location cells "SEC1aucus NJ" and "HAL1sey NJ" are read as Secaucus and
-  Halsey (Newark).

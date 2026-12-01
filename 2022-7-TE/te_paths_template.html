@@ -184,11 +184,6 @@ tr.pick:hover td { background: var(--bg); }
 const DATA = /*__DATA__*/null;
 
 /* ---- engine: same rules as te_paths.py ---- */
-function gcKm(p, q) {
-  const r = Math.PI / 180, [la1, lo1] = [p[0] * r, p[1] * r], [la2, lo2] = [q[0] * r, q[1] * r];
-  const h = Math.sin((la2 - la1) / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin((lo2 - lo1) / 2) ** 2;
-  return 2 * 6371 * Math.asin(Math.sqrt(h));
-}
 function buildEngine(data) {
   const adj = {}, ms = {}, nodes = {};
   data.nodes.forEach(n => { adj[n.id] = []; nodes[n.id] = n; });
@@ -200,10 +195,7 @@ function buildEngine(data) {
     const g = {}; data.nodes.forEach(n => g[n.id] = n.id);
     const root = n => { while (g[n] !== n) n = g[n]; return n; };
     if (km > 0) {
-      for (let i = 0; i < data.nodes.length; i++) for (let j = i + 1; j < data.nodes.length; j++) {
-        const u = data.nodes[i], v = data.nodes[j];
-        if (gcKm([u.lat, u.lon], [v.lat, v.lon]) <= km) g[root(u.id)] = root(v.id);
-      }
+      data.metro.forEach(m => { if (m.km <= km) g[root(m.a)] = root(m.b); });
     }
     const out = {}; data.nodes.forEach(n => out[n.id] = root(n.id)); return out;
   }
@@ -266,12 +258,12 @@ function buildEngine(data) {
   const $ = id => document.getElementById(id);
   const fmt = v => v < 1 ? v.toFixed(2) : v.toFixed(1);
   const fmt2 = v => v.toFixed(2);
-  const byLabel = [...DATA.nodes].sort((x, y) => x.id.localeCompare(y.id));
-  const state = { a: "SEC1", z: "LA", skew: DATA.skew_ms, metro: false, choice: null, next: "a" };
+  const byLabel = [...DATA.nodes].sort((x, y) => x.id.localeCompare(y.id, undefined, { numeric: true }));
+  const state = { a: "A13", z: "A2", skew: DATA.skew_ms, metro: false, choice: null, next: "a" };
 
   ["sel-a", "sel-z"].forEach(id => {
     $(id).innerHTML = byLabel.map(n =>
-      `<option value="${n.id}">${n.label} · ${n.id} · ${n.loc}</option>`).join("");
+      `<option value="${n.id}">${n.id}</option>`).join("");
   });
   $("skew").value = state.skew;
 
@@ -298,10 +290,10 @@ function buildEngine(data) {
   DATA.nodes.forEach(n => {
     const [x, y] = P(n);
     const g = el("g", { class: "nd", tabindex: "0", role: "button",
-                        "aria-label": `${n.id}, ${n.loc}` }, gNodes);
+                        "aria-label": `Site ${n.id}` }, gNodes);
     el("circle", { cx: x, cy: y, r: 19 }, g);
     const t = el("text", { x, y }, g); t.textContent = n.label;
-    const tt = el("title", {}, g); tt.textContent = `${n.id} · ${n.loc}`;
+    const tt = el("title", {}, g); tt.textContent = `Site ${n.id}`;
     const pick = () => clickNode(n.id);
     g.addEventListener("click", pick);
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
@@ -325,7 +317,7 @@ function buildEngine(data) {
   $("metro").addEventListener("change", e => { state.metro = e.target.checked; state.choice = null; render(); });
 
   function hops(p) {
-    return p.map(id => `<span class="hop" title="${eng.nodes[id].loc}">${id}</span>`).join('<span class="arrow">→</span>');
+    return p.map(id => `<span class="hop">${id}</span>`).join('<span class="arrow">→</span>');
   }
   function legHTML(name, cls, leg) {
     if (!leg) return `<div class="leg-head"><h2>${name}</h2></div><p class="meta">No path.</p>`;
@@ -420,7 +412,7 @@ function buildEngine(data) {
   }
 
   $("foot").textContent = `Latency is an estimate: great-circle distance × ${DATA.route_factor} route factor × ${DATA.fiber} µs/km in fiber, one way, propagation only. ` +
-    `Skew is the delay difference between path A and path B that the 2022-7 receivers must buffer. The 25 km option groups nearby POPs (DRT/ASH, HAL1/SEC1, DEN/DRY) so A and B can't both rely on the same metro.`;
+    `Skew is the delay difference between path A and path B that the 2022-7 receivers must buffer. The 25 km option groups nearby POPs (A8/A11, A10/A13, A3/A4) so A and B can't both rely on the same metro.`;
   render();
 })();
 </script>
