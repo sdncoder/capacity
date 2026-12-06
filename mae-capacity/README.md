@@ -3,9 +3,11 @@
 Tells you when a link runs out of headroom and when to order more bandwidth.
 The forecast's mean absolute error (MAE) is used as a safety buffer.
 
-## Run
+## Run  
 
-
+````
+mae_analysis("Circuit", 100, 0.75, 0.62, 3, 0.4, lead_time_wks=10)
+````
 ## Input variables
 
 | Variable | Units | Example | What it is |
