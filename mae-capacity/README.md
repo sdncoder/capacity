@@ -33,13 +33,42 @@ Status:
   the one with the lower MAE. If the two trends diverge by more than the MAE,
   growth has genuinely changed.
 
+## Input variables
+
+| # | Variable | Units | Example | What it is |
+|---|---|---|---|---|
+| 1 | `name` | text | `N1-N4` | Label for the link |
+| 2 | `circuit_g` | Gbps | `100` | Circuit capacity |
+| 3 | `target_util` | decimal | `0.75` | Highest utilization you plan to run at (75%) |
+| 4 | `current_util` | decimal | `0.62` | Busy-hour P95 utilization today (62%) |
+| 5 | `mae_g` | Gbps | `3` | Forecast MAE: how far off the trend usually is |
+| 6 | `slope_2wk_g` | Gbps | `0.4` | Traffic growth every 2 weeks |
+| 7 | `lead_time_wks` | weeks | `10` | Optional. Time to get a new circuit in service (default `13`) |
+
+Utilization is a decimal (`0.75`), not a percent (`75`).
+
 ## Usage
+
+Run one circuit from the command line, with the variables in the order above:
+
+```bash
+python3 mae_capacity.py NAME CIRCUIT_G TARGET_UTIL CURRENT_UTIL MAE_G SLOPE_2WK_G [LEAD_TIME_WKS]
+python3 mae_capacity.py N1-N4 100 0.75 0.62 3 0.4 10
+```
+
+Run the four-circuit demo with no arguments:
 
 ```bash
 python3 mae_capacity.py
 ```
 
-Edit the `circuits` list at the bottom of the script:
+Or from a Python one-liner:
+
+```bash
+python3 -c "from mae_capacity import *; r = mae_analysis('N1-N4', 100, 0.75, 0.62, 3, 0.4, lead_time_wks=10); print_detail(r, 100, 0.4); print_trend_chart(r, 0.4)"
+```
+
+To run several circuits, edit the `circuits` list at the bottom of the script:
 
 ```python
 # name, circuit G, target util, current util, MAE G, slope G per 2 weeks
