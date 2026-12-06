@@ -16,6 +16,28 @@ and when to order more bandwidth. It uses the forecast's mean absolute error
 | Order in | weeks to trigger − circuit lead time |
 | Break-even slope | headroom ÷ lead time × 2 (growth per 2 weeks at which the order is due today) |
 
+### Headroom
+
+Headroom is the growth a link can absorb before you have to act: the gap
+between today's load and the trigger, not the gap to 100%.
+
+Example: 100G circuit, 70% target, 3G MAE, 55% current P95.
+
+```
+100G  ┤ circuit capacity
+ 70G  ┤ target (70%)            ┐
+ 67G  ┤ trigger (target − MAE)  ┘ 3G MAE buffer
+      │                         ┐
+      │                         │ 12G headroom
+ 55G  ┤ current P95             ┘
+```
+
+- **Capacity to target (30G):** margin kept on purpose for failover, bursts
+  and events.
+- **Target to trigger (3G):** the MAE buffer for forecast error.
+- **Trigger to current (12G):** headroom. Divide it by weekly growth to get
+  weeks to trigger, and compare that with the circuit lead time.
+
 Status:
 
 | Status | Meaning |
