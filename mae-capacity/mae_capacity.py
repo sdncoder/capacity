@@ -101,7 +101,33 @@ def print_summary(results):
               f"{r['wks_to_trigger']:>9.1f}  {r['order_in_wks']:>8.1f}  {r['status']}")
 
 
+USAGE = """usage: python3 mae_capacity.py NAME CIRCUIT_G TARGET_UTIL CURRENT_UTIL MAE_G SLOPE_2WK_G [LEAD_TIME_WKS]
+example: python3 mae_capacity.py N1-N4 100 0.75 0.62 3 0.4 10
+no arguments: runs the four-circuit demo"""
+
+
+def run_from_args(args):
+    if len(args) not in (6, 7):
+        print(USAGE)
+        sys.exit(1)
+    name = args[0]
+    circuit_g, target_util, current_util, mae_g, slope_2wk_g = map(float, args[1:6])
+    lead = float(args[6]) if len(args) == 7 else LEAD_TIME_WEEKS
+    r = mae_analysis(name, circuit_g, target_util, current_util, mae_g,
+                     slope_2wk_g, lead_time_wks=lead)
+    print_detail(r, circuit_g, slope_2wk_g)
+    print_trend_chart(r, slope_2wk_g)
+
+
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1:
+        if sys.argv[1] in ("-h", "--help"):
+            print(USAGE)
+            sys.exit(0)
+        run_from_args(sys.argv[1:])
+        sys.exit(0)
+
     # name, circuit G, target util, current util, MAE G, slope G per 2 weeks
     circuits = [
         ("N1-N4",   100, 0.75, 0.65, 3, 0.7),
