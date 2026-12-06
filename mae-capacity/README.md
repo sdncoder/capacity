@@ -4,7 +4,6 @@ A small Python script that tells you when a circuit will run out of headroom
 and when to order more bandwidth. It uses the forecast's mean absolute error
 (MAE) as a safety buffer.
 
-Standard library only, so it runs in CoderPad or any plain Python 3.
 
 ## The math
 
