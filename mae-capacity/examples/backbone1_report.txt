@@ -1,0 +1,150 @@
+MAE analysis: examples/backbone1_links.csv  (24 links)
+
+Link         Cap    Now   Trig   Room    Wks  Order  Status
+A10-A13     100G  68.0G  67.5G  -0.5G      0    -14  OVER TRIGGER - reroute now + expedite
+A10-A8      100G  66.0G  66.0G   0.0G      0    -13  OVER TRIGGER - reroute now + expedite
+A5-A7       100G  68.0G  66.0G  -2.0G      0    -13  OVER TRIGGER - reroute now + expedite
+A6-A11      100G  68.0G  67.5G  -0.5G      0    -10  OVER TRIGGER - reroute now + expedite
+A8-A11      100G  66.0G  67.0G   1.0G      5     -9  LATE - expedite order + TE stopgap
+A4-A5       100G  66.0G  67.5G   1.5G      8     -6  LATE - expedite order + TE stopgap
+A6-A9       100G  66.0G  68.0G   2.0G      5     -5  LATE - expedite order + TE stopgap
+A6-A13      100G  66.0G  67.5G   1.5G     15      1  ORDER NOW
+A9-A12      100G  61.0G  68.0G   7.0G     12      2  ORDER NOW
+A11-A12     100G  58.0G  66.0G   8.0G     20      7  OK - monitor
+A3-A4       100G  61.0G  68.0G   7.0G     18      8  OK - monitor
+A1-A4       100G  58.0G  68.0G  10.0G     25     15  OK - monitor
+A7-A9       100G  52.0G  67.5G  15.5G     26     16  OK - monitor
+A1-A2       100G  58.0G  67.5G   9.5G     32     18  OK - monitor
+A3-A6       100G  52.0G  68.0G  16.0G     40     26  OK - monitor
+A13-A8      100G  58.0G  66.0G   8.0G     40     26  OK - monitor
+A4-A10      100G  61.0G  68.0G   7.0G     47     37  OK - monitor
+A6-A5       100G  48.0G  68.0G  20.0G     50     37  OK - monitor
+A7-A12      100G  42.0G  67.0G  25.0G     62     50  OK - monitor
+A9-A8       100G  42.0G  68.0G  26.0G     65     52  OK - monitor
+A1-A3       100G  35.0G  68.0G  33.0G     82     72  OK - monitor
+A2-A7       100G  35.0G  68.0G  33.0G    110     97  OK - monitor
+A9-A11      100G  48.0G  67.0G  19.0G    127    114  OK - monitor
+A2-A3       100G  42.0G  67.5G  25.5G    255    241  OK - monitor
+
+=== A10-A13 ===
+  100G  ┤ circuit capacity
+   70G  ┤ target (70%)
+   68G  ┤ current P95   <-- 0.5G OVER TRIGGER
+ 67.5G  ┤ trigger (target − MAE)
+
+Growth           : 0.6G every 2 weeks
+Trigger in       : now
+Order by         : 14 wks ago  (14-wk lead time)
+STATUS           : OVER TRIGGER - reroute now + expedite
+Graph            : mae-output/A10-A13.png
+
+=== A10-A8 ===
+ 100G  ┤ circuit capacity
+  70G  ┤ target (70%)
+  66G  ┤ trigger (target − MAE)
+  66G  ┤ current P95   <-- AT TRIGGER
+
+Growth           : 0.4G every 2 weeks
+Trigger in       : now
+Order by         : 13 wks ago  (13-wk lead time)
+STATUS           : OVER TRIGGER - reroute now + expedite
+Graph            : mae-output/A10-A8.png
+
+=== A5-A7 ===
+ 100G  ┤ circuit capacity
+  70G  ┤ target (70%)
+  68G  ┤ current P95   <-- 2G OVER TRIGGER
+  66G  ┤ trigger (target − MAE)
+
+Growth           : 0.4G every 2 weeks
+Trigger in       : now
+Order by         : 13 wks ago  (13-wk lead time)
+STATUS           : OVER TRIGGER - reroute now + expedite
+Graph            : mae-output/A5-A7.png
+
+=== A6-A11 ===
+  100G  ┤ circuit capacity
+   70G  ┤ target (70%)
+   68G  ┤ current P95   <-- 0.5G OVER TRIGGER
+ 67.5G  ┤ trigger (target − MAE)
+
+Growth           : 0.4G every 2 weeks
+Trigger in       : now
+Order by         : 10 wks ago  (10-wk lead time)
+STATUS           : OVER TRIGGER - reroute now + expedite
+Graph            : mae-output/A6-A11.png
+
+=== A8-A11 ===
+ 100G  ┤ circuit capacity
+  70G  ┤ target (70%)            ┐
+  67G  ┤ trigger (target − MAE)  ┘ 3G MAE buffer
+       │                         ┐
+       │                         │ 1G headroom
+  66G  ┤ current P95             ┘
+
+Growth           : 0.4G every 2 weeks
+Trigger in       : 5 wks (Jan 10, 2027)
+Order by         : 9 wks ago  (14-wk lead time)
+Break-even growth: 0.14G every 2 weeks
+STATUS           : LATE - expedite order + TE stopgap
+Graph            : mae-output/A8-A11.png
+
+=== A4-A5 ===
+  100G  ┤ circuit capacity
+   70G  ┤ target (70%)            ┐
+ 67.5G  ┤ trigger (target − MAE)  ┘ 2.5G MAE buffer
+        │                         ┐
+        │                         │ 1.5G headroom
+   66G  ┤ current P95             ┘
+
+Growth           : 0.4G every 2 weeks
+Trigger in       : 8 wks (Jan 27, 2027)
+Order by         : 6 wks ago  (13-wk lead time)
+Break-even growth: 0.23G every 2 weeks
+STATUS           : LATE - expedite order + TE stopgap
+Graph            : mae-output/A4-A5.png
+
+=== A6-A9 ===
+ 100G  ┤ circuit capacity
+  70G  ┤ target (70%)            ┐
+  68G  ┤ trigger (target − MAE)  ┘ 2G MAE buffer
+       │                         ┐
+       │                         │ 2G headroom
+  66G  ┤ current P95             ┘
+
+Growth           : 0.8G every 2 weeks
+Trigger in       : 5 wks (Jan 10, 2027)
+Order by         : 5 wks ago  (10-wk lead time)
+Break-even growth: 0.40G every 2 weeks
+STATUS           : LATE - expedite order + TE stopgap
+Graph            : mae-output/A6-A9.png
+
+=== A6-A13 ===
+  100G  ┤ circuit capacity
+   70G  ┤ target (70%)            ┐
+ 67.5G  ┤ trigger (target − MAE)  ┘ 2.5G MAE buffer
+        │                         ┐
+        │                         │ 1.5G headroom
+   66G  ┤ current P95             ┘
+
+Growth           : 0.2G every 2 weeks
+Trigger in       : 15 wks (Mar 21, 2027)
+Order by         : 1 wks (Dec 13, 2026)  (14-wk lead time)
+Break-even growth: 0.21G every 2 weeks
+STATUS           : ORDER NOW
+Graph            : mae-output/A6-A13.png
+
+=== A9-A12 ===
+ 100G  ┤ circuit capacity
+  70G  ┤ target (70%)            ┐
+  68G  ┤ trigger (target − MAE)  ┘ 2G MAE buffer
+       │                         ┐
+       │                         │ 7G headroom
+  61G  ┤ current P95             ┘
+
+Growth           : 1.2G every 2 weeks
+Trigger in       : 12 wks (Feb 25, 2027)
+Order by         : 2 wks (Dec 17, 2026)  (10-wk lead time)
+Break-even growth: 1.40G every 2 weeks
+STATUS           : ORDER NOW
+Graph            : mae-output/A9-A12.png
