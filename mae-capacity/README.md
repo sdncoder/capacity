@@ -71,6 +71,16 @@ Utilization is a decimal (`0.75`), not a percent (`75`).
 
 ## Usage
 
+Format to run the program in Python (CoderPad), with each variable named:
+
+```python
+from mae_capacity import mae_analysis, print_detail, print_trend_chart
+
+r = mae_analysis(name="N1-N4", circuit_g=100, target_util=0.70, current_util=0.55, mae_g=3, slope_2wk_g=0.4, lead_time_wks=14)
+print_detail(r, 100, 0.4)
+print_trend_chart(r, 0.4)
+```
+
 Run one circuit from the command line, with the variables in the order above:
 
 ```bash
