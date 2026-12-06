@@ -3,31 +3,8 @@
 Tells you when a link runs out of headroom and when to order more bandwidth.
 The forecast's mean absolute error (MAE) is used as a safety buffer.
 
-Run it on one link by entering the variables, or on every link in a topology
-from a CSV. For each link you get a headroom ladder, the order date and a
-trend graph.
-
 ## Run
 
-```bash
-python3 mae_analysis.py                              # enter variables at prompts
-python3 mae_analysis.py link NAME CAP_G TARGET CURRENT MAE_G SLOPE_2WK_G [LEAD_WKS]
-python3 mae_analysis.py topology LINKS.csv [--all]   # every link in a topology
-python3 mae_analysis.py template TOPOLOGY.csv        # make LINKS.csv to fill in
-```
-
-From Python (CoderPad), with each variable named:
-
-```python
-from mae_analysis import mae_analysis, report, graph
-
-r = mae_analysis(name="N1-N4", circuit_g=100, target_util=0.70, current_util=0.55, mae_g=3, slope_2wk_g=0.4, lead_time_wks=14)
-report(r)
-graph(r, "N1-N4.png")
-```
-
-Graphs are saved to `mae-output/` and need matplotlib. Without matplotlib you
-still get the text analysis.
 
 ## Input variables
 
