@@ -6,7 +6,7 @@ The forecast's mean absolute error (MAE) is used as a safety buffer.
 ## Run  
 
 ````
-mae_analysis("Circuit", 100, 0.75, 0.62, 3, 0.4, lead_time_wks=10)
+mae_analysis(name, circuit_g, target_util, current_util, mae_g, slope_2wk_g, lead_time_wks)
 ````
 ## Input variables
 
