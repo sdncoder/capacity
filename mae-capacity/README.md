@@ -135,6 +135,24 @@ Full output: [`example_62pct.txt`](example_62pct.txt). Output from the
 four-circuit demo, with a fleet summary sorted by urgency:
 [`sample_output.txt`](sample_output.txt).
 
+## Trend graph: growth to order and through lead time
+
+100G circuit, 70% target, 55% now, 3G MAE, +0.4G every 2 weeks, 14-week lead time.
+
+![Growth to order and through lead time](images/order_leadtime.png)
+
+- **Blue:** growth from 55G to 64.2G at week 46, the last week to place the order.
+- **Orange band:** the 14-week lead time. Load keeps growing while the circuit is built.
+- **Trigger at week 60:** load reaches 67G as the new circuit lands, with no
+  slack. Ordering any later means running past the trigger.
+
+Make the graph for any circuit (needs matplotlib), with the same arguments as
+`mae_capacity.py` plus an output file:
+
+```bash
+python3 plot_trend.py N1-N4 100 0.70 0.55 3 0.4 14 images/order_leadtime.png
+```
+
 ## Limits
 
 - Linear growth only. Model known events, such as launches, migrations or
